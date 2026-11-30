@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { ANY_URL } from '../lib/links';
 
 const facts = [
-  { label: 'Role', value: 'Contract software engineer' },
+  { label: 'Role', value: 'Founder and software engineer' },
   { label: 'Since', value: '2019' },
   { label: 'Based', value: 'New York' },
 ];
@@ -11,11 +11,11 @@ const AnyFeature = () => (
   <section className="feature-section" id="any" aria-labelledby="any-heading">
     <div className="feature-heading">
       <div>
-        <p className="feature-kicker">Longest-running client</p>
-        <h2 id="any-heading">ANY,<br />since <em>2019.</em></h2>
+        <p className="feature-kicker">Since 2019</p>
+        <h2 id="any-heading">ANY,<br />a brand I <em>founded.</em></h2>
       </div>
       <p className="feature-intro">
-        ANY is a clothing brand I&apos;ve worked with as a contract software engineer since 2019, longer than anything else on this page.
+        ANY is a clothing brand and marketplace I founded. I&apos;ve been building it since 2019, longer than anything else on this page.
       </p>
     </div>
 

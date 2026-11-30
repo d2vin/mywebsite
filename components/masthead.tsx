@@ -7,7 +7,7 @@ const highlights = [
   { href: '#openvote', label: 'OpenVote', lead: '600+ votes in Congress,', rest: 'retitled in plain English.' },
   { href: '#downtown-yogurt', label: 'Downtown Yogurt', lead: 'Logo and merch design,', rest: 'plus managing the pop-up.' },
   { href: '#letterhead', label: 'Letterhead', lead: 'Software engineer', rest: 'in email marketing since 2022.' },
-  { href: '#any', label: 'ANY', lead: 'Contract software engineer', rest: 'for a clothing brand since 2019.' },
+  { href: '#any', label: 'ANY', lead: 'Founder', rest: 'of a clothing brand and marketplace.' },
 ];
 
 const Masthead = () => (
