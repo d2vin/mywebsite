@@ -5,9 +5,9 @@ import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 // The short version of the page, each linking to the section that backs it up.
 const highlights = [
   { href: '#openvote', label: 'OpenVote', lead: '600+ votes in Congress,', rest: 'retitled in plain English.' },
-  { href: '#downtown-yogurt', label: 'Downtown Yogurt', lead: 'Logo and merch design,', rest: 'plus managing the pop-up.' },
+  { href: '#downtown-yogurt', label: 'Downtown Yogurt', lead: 'Managed the pop-up', rest: 'and designed its merch and logos.' },
   { href: '#letterhead', label: 'Letterhead', lead: 'Software engineer', rest: 'in email marketing since 2022.' },
-  { href: '#any', label: 'ANY', lead: 'Founder', rest: 'of a clothing brand and marketplace.' },
+  { href: '#any', label: 'ANY', lead: 'Founder', rest: 'of an online clothing marketplace.' },
 ];
 
 const Masthead = () => (

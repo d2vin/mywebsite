@@ -11,7 +11,7 @@ const roles: string[][] = [
   ['Maximal Asset Management', 'Contract Software Engineer', 'New York', '2024', 'Present', 'https://www.maximalam.com/'],
   ['Teleportium', 'Contract Software Engineer', 'New York', '2023', 'Present', 'https://www.teleportium.us/'],
   ['ANY', 'Founder & Software Engineer', 'New York', '2019', 'Present', ANY_URL],
-  ['Downtown Yogurt', 'Logo & Merch Designer, Pop-up Manager', 'New York', '', '', DOWNTOWN_YOGURT_URL],
+  ['Downtown Yogurt', 'Pop-up Manager, Merch & Logo Designer', 'New York', '', '', DOWNTOWN_YOGURT_URL],
   ['Kaigan', 'Contract Software Engineer', 'New York', '2026', 'Present', 'https://kaigan.online/'],
   ['Bedlam', 'Contract Software Engineer', 'New York', '2025', 'Present', 'https://bedlamtokyo-c9b429e60a74fa729d53.o2.myshopify.dev/product-wall'],
   ['Digital Gallery', 'Freelance Software Engineer', 'New York', '2024', 'Present', 'https://kaito-mu.vercel.app/'],

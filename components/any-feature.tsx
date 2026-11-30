@@ -12,10 +12,10 @@ const AnyFeature = () => (
     <div className="feature-heading">
       <div>
         <p className="feature-kicker">Since 2019</p>
-        <h2 id="any-heading">ANY,<br />a brand I <em>founded.</em></h2>
+        <h2 id="any-heading">ANY, a marketplace<br />I <em>founded.</em></h2>
       </div>
       <p className="feature-intro">
-        ANY is a clothing brand and marketplace I founded. I&apos;ve been building it since 2019, longer than anything else on this page.
+        ANY is an online clothing marketplace I founded. I&apos;ve been building it since 2019, longer than anything else on this page.
       </p>
     </div>
 
