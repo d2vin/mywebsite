@@ -1,4 +1,5 @@
-import { ArrowDown } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import PaperIssue from './paper-issue';
 
 const steps = [
@@ -40,7 +41,7 @@ const PocketPaper = () => {
           <div className="paper-jumps">
             <span>By Devin Minnihan</span>
             <a href="#plan">How it works <ArrowDown size={12} /></a>
-            <a href="#openvote">See OpenVote <ArrowDown size={12} /></a>
+            <Link href="/bookshop"><a>Walk the shop <ArrowUpRight size={12} /></a></Link>
           </div>
         </article>
 
@@ -71,6 +72,13 @@ const PocketPaper = () => {
             Congress comes first because OpenVote already covers it. Later the same paper could follow your community board, your school district and the city budget.
           </p>
         </div>
+        <Link href="/bookshop">
+          <a className="paper-door">
+            <span>Step inside</span>
+            <b>Walk round the shop in 3D, and print a paper at the counter.</b>
+            <ArrowUpRight size={18} />
+          </a>
+        </Link>
       </div>
     </section>
   );
