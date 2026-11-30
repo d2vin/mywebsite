@@ -2,19 +2,29 @@ import type { NextPage } from 'next';
 import Head from 'next/head';
 import Masthead from '../components/masthead';
 import Layout from '../components/layout';
+import OpenVoteFeature from '../components/openvote-feature';
+import DowntownYogurt from '../components/downtown-yogurt';
 import Works from '../components/experience';
 import GithubActivity from '../components/github-activity';
 import { getGithubActivity, type GithubActivity as GithubActivityData } from '../lib/github';
+
+const title = 'Devin Minnihan — Software Engineer & Designer';
+const description = 'The portfolio of Devin Minnihan, a Brooklyn-based software engineer and designer, and the builder of OpenVote, a free app that puts votes in Congress into plain English.';
 
 const Home: NextPage<{ githubActivity: GithubActivityData | null }> = ({ githubActivity }) => {
   return (
     <>
       <Head>
-        <title>Devin Minnihan — Software Engineer & Designer</title>
-        <meta name="description" content="The portfolio of Devin Minnihan, a software engineer and designer in New York." />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
       </Head>
       <Layout>
         <Masthead />
+        <OpenVoteFeature />
+        <DowntownYogurt />
         <GithubActivity activity={githubActivity} />
         <Works />
       </Layout>

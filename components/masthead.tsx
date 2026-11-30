@@ -2,16 +2,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 
+// The short version of the page, each linking to the section that backs it up.
+const highlights = [
+  { href: '#openvote', label: 'OpenVote', lead: '600+ votes in Congress,', rest: 'retitled in plain English.' },
+  { href: '#downtown-yogurt', label: 'Downtown Yogurt', lead: 'Logo and merch design,', rest: 'plus managing the pop-up.' },
+  { href: '#work', label: 'Experience', lead: 'Software engineer at Letterhead', rest: 'since 2022, plus contract and freelance work.' },
+];
+
 const Masthead = () => (
   <section className="hero">
     <div className="hero-copy">
-      <div className="availability"><span /><Sparkles size={13} /> Available for select projects</div>
+      <a href="#openvote" className="hero-pill"><span /><Sparkles size={13} /> OpenVote is live on the App Store <ArrowDown size={12} /></a>
       <h1>I build digital<br />things with <em>feeling.</em></h1>
       <p className="hero-deck">
-        I&apos;m Devin, a New York–based software engineer and Parsons-trained designer creating expressive, useful experiences where code and culture meet.
+        I&apos;m Devin, a Brooklyn-based software engineer and Parsons-trained designer working where code and culture meet. I built OpenVote, a free app that puts votes in Congress into plain English.
       </p>
       <div className="hero-actions">
-        <a href="#work" className="button button-primary">Explore my work <ArrowDown size={16} /></a>
+        <a href="#openvote" className="button button-primary">Explore my work <ArrowDown size={16} /></a>
         <Link href="/contact"><a className="button button-ghost">Start a conversation <ArrowUpRight size={16} /></a></Link>
       </div>
     </div>
@@ -26,6 +33,18 @@ const Masthead = () => (
       <div className="orbit orbit-one" />
       <div className="orbit orbit-two" />
     </div>
+
+    <ul className="hero-highlights" aria-label="Highlights">
+      {highlights.map(({ href, label, lead, rest }) => (
+        <li key={href}>
+          <a href={href} className="highlight">
+            <span className="highlight-label">{label}</span>
+            <span className="highlight-arrow"><ArrowDown size={13} /></span>
+            <span className="highlight-text"><b>{lead}</b> {rest}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 );
 
