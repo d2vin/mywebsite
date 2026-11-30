@@ -93,9 +93,8 @@ button, input, textarea { font: inherit; }
 .aero .ambient-one { background: #fff36d; }
 .aero .ambient-two { background: #35ce68; }
 
-/* The pocket newspaper: the David Prize submission laid out as an open paper. It stays newsprint in every theme.
-   Both serif faces default to old-style numerals, which make tallies like 358-32 and headlines like "7 million" hard to read, so the paper uses lining ones. */
-.paper-hero { font-variant-numeric: lining-nums; --newsprint: #f3eee1; --news-ink: #17140f; --news-muted: #5f594e; --news-rule: rgba(23,20,15,.82); --news-hairline: rgba(23,20,15,.3); --news-spot: #b5301a; padding: 28px 4vw 64px; position: relative; }
+/* The pocket newspaper: the David Prize submission laid out as an open paper. It stays newsprint in every theme. */
+.paper-hero { --newsprint: #f3eee1; --news-ink: #17140f; --news-muted: #5f594e; --news-rule: rgba(23,20,15,.82); --news-hairline: rgba(23,20,15,.3); --news-spot: #b5301a; padding: 28px 4vw 64px; position: relative; }
 .paper-spread { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); box-shadow: 0 34px 90px rgba(0,0,0,.55); }
 /* Two more sheets underneath, slightly askew. */
 .paper-spread::before, .paper-spread::after { content: ''; position: absolute; inset: 0; z-index: -1; background: #e4dccb; }
@@ -177,6 +176,9 @@ button, input, textarea { font: inherit; }
 .paper-steps p, .paper-prize p { margin: 0; font: 400 14.5px/1.5 'Newsreader', Georgia, serif; }
 .paper-prize { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1fr); gap: 8px 24px; align-items: start; margin-top: 18px; padding: 14px 16px; border: 1px solid var(--news-rule); }
 .paper-prize h3 { margin: 3px 0 0; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+/* Playfair Display's default numerals are old-style, which reads badly in headlines such as "600+ votes" and "7 million".
+   This has to come after the rules above: each sets `font` in shorthand, and the shorthand resets font-variant-numeric. */
+.paper-masthead, .paper-hero h1, .paper-issue-head h2, .paper-vote h3, .paper-made b, .paper-steps span, .paper-steps h3 { font-variant-numeric: lining-nums; }
 .light .paper-spread { box-shadow: 0 26px 70px rgba(28,33,43,.2); }
 .light .paper-plan { box-shadow: 0 20px 56px rgba(28,33,43,.16); }
 .aero .paper-spread { box-shadow: 0 26px 70px rgba(0,91,150,.26); }
