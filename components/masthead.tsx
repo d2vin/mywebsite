@@ -11,10 +11,10 @@ const highlights = [
 ];
 
 const Masthead = () => (
-  <section className="hero">
+  <section className="hero" id="about">
     <div className="hero-copy">
       <a href="#openvote" className="hero-pill"><span /><Sparkles size={13} /> OpenVote is live on the App Store <ArrowDown size={12} /></a>
-      <h1>I build digital<br />things with <em>feeling.</em></h1>
+      <h2>I build digital<br />things with <em>feeling.</em></h2>
       <p className="hero-deck">
         I&apos;m Devin, a Brooklyn-based software engineer and Parsons-trained designer working where code and culture meet. I built OpenVote, a free app that puts votes in Congress into plain English.
       </p>
