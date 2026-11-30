@@ -1,0 +1,57 @@
+import Image from 'next/image';
+
+// The first photo leads the grid at double size.
+const photos = [
+  { src: '/work/downtown-yogurt/hoodie.webp', alt: 'A white Downtown Yogurt hoodie, the logo in pink bubble letters over Japanese katakana, against a city skyline at night.' },
+  { src: '/work/downtown-yogurt/hoodie-worn.webp', alt: 'A person wearing the white Downtown Yogurt hoodie with the hood up over a white cap, on a city street at dusk.' },
+  { src: '/work/downtown-yogurt/tee.webp', alt: 'A hot pink Downtown Yogurt T-shirt with the logo in white bubble letters.' },
+  { src: '/work/downtown-yogurt/tee-detail.webp', alt: 'A close-up of the pink Downtown Yogurt T-shirt on a car seat, a seat belt running across it.' },
+];
+
+const DowntownYogurt = () => (
+  <section className="feature-section feature-section--pink" id="downtown-yogurt" aria-labelledby="downtown-yogurt-heading">
+    <div className="feature-heading">
+      <div>
+        <p className="feature-kicker">Off-screen</p>
+        <h2 id="downtown-yogurt-heading">Downtown Yogurt,<br />logo to <em>pop-up.</em></h2>
+      </div>
+      <p className="feature-intro">
+        I did logo and merch design for Downtown Yogurt, a frozen yogurt franchise in Jersey City, Tribeca and the Oculus, and managed its pop-up.
+      </p>
+    </div>
+
+    <div className="popup-grid">
+      {photos.map(({ src, alt }, index) => (
+        <figure key={src} className={`popup-photo${index === 0 ? ' popup-photo--lead' : ''}`}>
+          <Image
+            src={src}
+            alt={alt}
+            layout="fill"
+            objectFit="cover"
+            sizes={index === 0 ? '(max-width: 760px) 100vw, 540px' : '(max-width: 760px) 50vw, 270px'}
+          />
+        </figure>
+      ))}
+      <div className="popup-note">
+        <div>
+          <span className="popup-note-label">My role</span>
+          <ul className="popup-note-roles">
+            <li>Logo design</li>
+            <li>Merch design</li>
+            <li>Pop-up manager</li>
+          </ul>
+        </div>
+        <div className="popup-note-shops">
+          <span className="popup-note-label">The shops</span>
+          <ul>
+            <li>Jersey City</li>
+            <li>Tribeca</li>
+            <li>The Oculus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+export default DowntownYogurt;

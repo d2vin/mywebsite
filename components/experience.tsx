@@ -1,7 +1,8 @@
 import ExperienceLink from './experience-link';
+import { OPENVOTE_APP_STORE_URL, OPENVOTE_WEB_URL } from '../lib/openvote';
 
 const roles: string[][] = [
-  ['OpenVote', 'iOS App — Congress Made Clear', 'New York', '2022', 'Present', 'https://apps.apple.com/us/app/openvote-congress-made-clear/id6782198877', 'https://openvote.dev/votes'],
+  ['OpenVote', 'iOS App — Congress Made Clear', 'New York', '2022', 'Present', OPENVOTE_APP_STORE_URL, OPENVOTE_WEB_URL],
   ['Letterhead', 'Software Engineer', 'New York', '2022', 'Present', 'https://www.tryletterhead.com/', '', 'Sign up today to grow your newsletter'],
   ['Lectrium', 'Frontend Software Developer', 'New York', '2022', '2023', 'https://lectrium.io'],
   ['Reign Ventures', 'Contract Software Engineer', 'New York', '2024', 'Present', 'https://www.reignvc.com/'],

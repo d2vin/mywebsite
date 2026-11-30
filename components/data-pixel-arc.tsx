@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { createDataPixelArcRenderer, DATA_PIXEL_ARC_DEFAULTS, type DataPixelArcOptions } from '../lib/dataPixelArcRenderer';
 
@@ -6,10 +6,15 @@ type DataPixelArcProps = Partial<DataPixelArcOptions> & { className?: string };
 
 export function DataPixelArc({ className = '', ...props }: DataPixelArcProps) {
   const { resolvedTheme } = useTheme();
+  // The theme is only known in the browser, so the server renders nothing here. Hold the canvas
+  // back until after hydration too, or the first client render won't match the server's HTML.
+  const [mounted, setMounted] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const optionsRef = useRef({ ...DATA_PIXEL_ARC_DEFAULTS, ...props });
   optionsRef.current = { ...DATA_PIXEL_ARC_DEFAULTS, ...props };
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -49,9 +54,9 @@ export function DataPixelArc({ className = '', ...props }: DataPixelArcProps) {
       intersection.disconnect();
       document.removeEventListener('visibilitychange', visibility);
     };
-  }, [resolvedTheme]);
+  }, [resolvedTheme, mounted]);
 
-  if (resolvedTheme !== 'dark') return null;
+  if (!mounted || resolvedTheme !== 'dark') return null;
 
   return (
     <div
