@@ -6,7 +6,7 @@ const photos = [
   { src: '/work/downtown-yogurt/hoodie.webp', alt: 'A white Downtown Yogurt hoodie, the logo in pink bubble letters over Japanese katakana, against a city skyline at night.' },
   { src: '/work/downtown-yogurt/hoodie-worn.webp', alt: 'A person wearing the white Downtown Yogurt hoodie with the hood up over a white cap, on a city street at dusk.' },
   { src: '/work/downtown-yogurt/tee.webp', alt: 'A hot pink Downtown Yogurt T-shirt with the logo in white bubble letters.' },
-  { src: '/work/downtown-yogurt/tee-detail.webp', alt: 'A close-up of the pink Downtown Yogurt T-shirt on a car seat, a seat belt running across it.' },
+  { src: '/work/downtown-yogurt/pop-up.jpg', alt: 'Devin and friends at the Downtown Yogurt pop-up: four people under a pink canopy, behind a table stacked with folded pink Downtown Yogurt T-shirts, with more hanging on racks.' },
 ];
 
 const DowntownYogurt = () => (
