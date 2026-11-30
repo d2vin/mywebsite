@@ -17,7 +17,7 @@ const DowntownYogurt = () => (
         <h2 id="downtown-yogurt-heading">Downtown Yogurt,<br />logo to <em>pop-up.</em></h2>
       </div>
       <p className="feature-intro">
-        I did logo and merch design for <a href={DOWNTOWN_YOGURT_URL} target="_blank" rel="noreferrer">Downtown Yogurt</a>, a frozen yogurt franchise in Jersey City, Tribeca and the Oculus, and managed its pop-up.
+        I managed a pop-up and designed merchandise, logos and marketing materials for <a href={DOWNTOWN_YOGURT_URL} target="_blank" rel="noreferrer">Downtown Yogurt</a>, a frozen yogurt franchise with locations in Jersey City, Tribeca and the Oculus.
       </p>
     </div>
 
@@ -37,9 +37,9 @@ const DowntownYogurt = () => (
         <div>
           <span className="popup-note-label">My role</span>
           <ul className="popup-note-roles">
-            <li>Logo design</li>
-            <li>Merch design</li>
             <li>Pop-up manager</li>
+            <li>Merch &amp; logos</li>
+            <li>Marketing</li>
           </ul>
         </div>
         <div className="popup-note-shops">
