@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { DOWNTOWN_YOGURT_URL } from '../lib/links';
 
 // The first photo leads the grid at double size.
 const photos = [
@@ -16,7 +17,7 @@ const DowntownYogurt = () => (
         <h2 id="downtown-yogurt-heading">Downtown Yogurt,<br />logo to <em>pop-up.</em></h2>
       </div>
       <p className="feature-intro">
-        I did logo and merch design for Downtown Yogurt, a frozen yogurt franchise in Jersey City, Tribeca and the Oculus, and managed its pop-up.
+        I did logo and merch design for <a href={DOWNTOWN_YOGURT_URL} target="_blank" rel="noreferrer">Downtown Yogurt</a>, a frozen yogurt franchise in Jersey City, Tribeca and the Oculus, and managed its pop-up.
       </p>
     </div>
 

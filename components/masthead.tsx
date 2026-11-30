@@ -6,7 +6,8 @@ import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 const highlights = [
   { href: '#openvote', label: 'OpenVote', lead: '600+ votes in Congress,', rest: 'retitled in plain English.' },
   { href: '#downtown-yogurt', label: 'Downtown Yogurt', lead: 'Logo and merch design,', rest: 'plus managing the pop-up.' },
-  { href: '#work', label: 'Experience', lead: 'Software engineer at Letterhead', rest: 'since 2022, plus contract and freelance work.' },
+  { href: '#letterhead', label: 'Letterhead', lead: 'Software engineer', rest: 'in email marketing since 2022.' },
+  { href: '#any', label: 'ANY', lead: 'Founder', rest: 'of a clothing brand and marketplace.' },
 ];
 
 const Masthead = () => (

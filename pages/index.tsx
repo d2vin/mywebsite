@@ -4,6 +4,8 @@ import Masthead from '../components/masthead';
 import Layout from '../components/layout';
 import OpenVoteFeature from '../components/openvote-feature';
 import DowntownYogurt from '../components/downtown-yogurt';
+import LetterheadFeature from '../components/letterhead-feature';
+import AnyFeature from '../components/any-feature';
 import Works from '../components/experience';
 import GithubActivity from '../components/github-activity';
 import { getGithubActivity, type GithubActivity as GithubActivityData } from '../lib/github';
@@ -25,6 +27,8 @@ const Home: NextPage<{ githubActivity: GithubActivityData | null }> = ({ githubA
         <Masthead />
         <OpenVoteFeature />
         <DowntownYogurt />
+        <LetterheadFeature />
+        <AnyFeature />
         <GithubActivity activity={githubActivity} />
         <Works />
       </Layout>
