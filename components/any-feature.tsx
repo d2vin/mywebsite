@@ -22,7 +22,7 @@ const AnyFeature = () => (
     </div>
 
     <div className="feature-card any-card">
-      {/* ANY's logo, white on black in every theme, linking to the store. */}
+      {/* ANY's logo, linking to the store: white in the dark theme, black in the light ones. */}
       <a href={ANY_URL} target="_blank" rel="noreferrer" className="any-logo">
         <span className="any-logo-mark">
           <Image src={anyLogo} alt="ANY" layout="responsive" sizes="(max-width: 760px) 120px, 180px" />

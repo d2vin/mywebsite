@@ -281,7 +281,7 @@ button, input, textarea { font: inherit; }
 .retitle-official { position: relative; padding-right: 44px; border-right: 1px solid var(--line); }
 .retitle-official p { color: var(--muted); font: 400 clamp(.95rem,1.45vw,1.15rem)/1.65 'DM Mono', monospace; }
 .retitle-plain { padding-left: 48px; }
-.retitle-plain, .paper-inside { background: linear-gradient(115deg, rgba(155,140,255,.13), rgba(126,231,220,.04) 70%); }
+.retitle-plain, .any-logo, .paper-inside { background: linear-gradient(115deg, rgba(155,140,255,.13), rgba(126,231,220,.04) 70%); }
 .retitle-plain .retitle-meta span:first-child { color: var(--cyan); }
 .retitle-plain p { font-size: clamp(1.7rem,3.2vw,2.75rem); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
 /* Sits on the divider between the two titles: the right edge here, the bottom edge once they stack on a phone. */
@@ -294,10 +294,10 @@ button, input, textarea { font: inherit; }
 .openvote-actions { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 22px 28px; }
 .openvote-actions .button { justify-content: space-between; }
 .light .openvote-card, .light .feature-card { background: rgba(17,19,26,.025); }
-.light .retitle-plain, .light .paper-inside { background: linear-gradient(115deg, rgba(101,85,217,.1), rgba(8,126,120,.04) 70%); }
+.light .retitle-plain, .light .any-logo, .light .paper-inside { background: linear-gradient(115deg, rgba(101,85,217,.1), rgba(8,126,120,.04) 70%); }
 .light .retitle-arrow { color: #fff; box-shadow: 0 6px 20px rgba(8,126,120,.25); }
 .aero .openvote-card, .aero .feature-card { border-color: rgba(255,255,255,.78); background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(211,244,255,.46)); box-shadow: inset 0 1px 0 #fff, 0 24px 70px rgba(0,103,163,.14); }
-.aero .retitle-plain, .aero .paper-inside { background: linear-gradient(115deg, rgba(255,255,255,.7), rgba(54,203,102,.14) 80%); }
+.aero .retitle-plain, .aero .any-logo, .aero .paper-inside { background: linear-gradient(115deg, rgba(255,255,255,.7), rgba(54,203,102,.14) 80%); }
 .aero .retitle-arrow { color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 18px rgba(0,116,61,.25); }
 .feature-heading h2 em { white-space: nowrap; }
 .feature-section--pink .feature-kicker, .feature-section--pink .feature-heading h2 em { color: var(--pink); }
@@ -351,15 +351,16 @@ button, input, textarea { font: inherit; }
 .feature-foot p { margin: 0; color: var(--muted); font-size: 14px; }
 .light .stack-step:hover { background: linear-gradient(180deg, rgba(0,150,90,.07), transparent 80%); }
 .aero .stack-step:hover { background: linear-gradient(180deg, rgba(255,255,255,.6), transparent 80%); }
-/* ANY: the brand's logo, white on black in every theme, beside the facts. On hover the mark tips forward and the address lights up. */
+/* ANY: the brand's logo beside the facts, white in the dark theme and black in the light ones. On hover the mark tips forward and the address lights up. */
 .any-card { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); }
-.any-logo { position: relative; display: grid; place-items: center; min-height: 340px; padding: 44px 24px 56px; border-right: 1px solid var(--line); color: rgba(255,255,255,.62); background: radial-gradient(90% 75% at 50% 42%, #1c1d22, #09090b 72%); }
+.any-logo { position: relative; display: grid; place-items: center; min-height: 340px; padding: 44px 24px 56px; border-right: 1px solid var(--line); color: var(--muted); }
 .any-logo-mark { display: block; width: clamp(132px, 13vw, 176px); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .any-logo-url { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font: 400 11px 'DM Mono', monospace; letter-spacing: .04em; transition: color .3s; }
 .any-logo-url svg { transition: transform .3s; }
 .any-logo:hover .any-logo-mark { transform: rotate(-4deg) scale(1.05); }
-.any-logo:hover .any-logo-url { color: #fff; }
+.any-logo:hover .any-logo-url { color: var(--text); }
 .any-logo:hover .any-logo-url svg { transform: translate(2px, -2px); }
+.light .any-logo-mark img, .aero .any-logo-mark img { filter: brightness(0); }
 .any-logo:focus-visible { outline: 2px solid var(--violet); outline-offset: -6px; border-radius: 18px; }
 .any-side { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; }
 .any-facts { margin: 0; }
