@@ -93,6 +93,51 @@ button, input, textarea { font: inherit; }
 .aero .ambient-one { background: #fff36d; }
 .aero .ambient-two { background: #35ce68; }
 
+/* The bookshop: a 3D room that fills the window, with the page's controls laid over it. */
+.shop-stage { position: fixed; inset: 0; overflow: hidden; background: #efe8da; color: #17140f; }
+.dark .shop-stage { background: #07080b; }
+.shop-view { position: absolute; inset: 0; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.shop-view[data-pointing] { cursor: pointer; }
+.shop-view[data-dragging] { cursor: grabbing; }
+.shop-canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.shop-canvas[data-ready] { opacity: 1; }
+.shop-loader { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; max-width: min(420px, calc(100% - 48px)); text-align: center; font: italic 500 1.25rem/1.45 'Newsreader', Georgia, serif; }
+.shop-loader p { margin: 0 0 8px; }
+.dark .shop-loader { color: #f3eee1; }
+/* The bars over the room share the nav's frosted glass. */
+.shop-top, .shop-bottom { position: absolute; left: 0; right: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 0 16px; pointer-events: none; }
+.shop-top { top: 14px; justify-content: space-between; }
+.shop-top > *, .shop-bottom > * { pointer-events: auto; }
+.shop-back, .shop-title, .shop-caption, .shop-places, .walk-pad, .shop-top .theme-toggle { border: 1px solid var(--line); background: rgba(11,13,17,.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: var(--text); }
+.light .shop-back, .light .shop-title, .light .shop-caption, .light .shop-places, .light .walk-pad, .light .shop-top .theme-toggle { background: rgba(255,255,255,.8); }
+.aero .shop-back, .aero .shop-title, .aero .shop-caption, .aero .shop-places, .aero .walk-pad { border-color: rgba(255,255,255,.72); background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(218,246,255,.7)); }
+.shop-back { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 13px; border-radius: 11px; font: 500 11px 'DM Mono', monospace; transition: transform .25s; }
+.shop-back:hover { transform: translateY(-2px); }
+.shop-title { margin: 0; height: 38px; display: flex; align-items: center; padding: 0 14px; border-radius: 11px; font: 500 11px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+.shop-bottom { bottom: 14px; flex-direction: column; gap: 8px; }
+/* The caption is only to read, so taps pass through it to the floor behind. */
+.shop-bottom > .shop-caption { margin: 0; max-width: min(620px, 100%); padding: 10px 14px; border-radius: 13px; text-align: center; font-size: 13.5px; line-height: 1.45; pointer-events: none; }
+.shop-caption b { margin-right: 8px; color: var(--cyan); font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.shop-places { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 100%; padding: 5px; border-radius: 15px; }
+.shop-places button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 10px; color: var(--muted); background: transparent; font: 500 11px 'DM Mono', monospace; cursor: pointer; transition: color .2s, background .2s; }
+.shop-places button:hover:not(:disabled), .shop-places button[aria-pressed='true'] { color: var(--text); background: rgba(255,255,255,.08); }
+.light .shop-places button:hover:not(:disabled), .light .shop-places button[aria-pressed='true'] { background: rgba(17,19,26,.07); }
+.shop-places button:disabled { opacity: .5; cursor: default; }
+.shop-places .shop-print, .shop-places .shop-print:hover:not(:disabled) { color: var(--ink); background: var(--text); font-weight: 600; }
+.aero .shop-places .shop-print { color: #fff; background: linear-gradient(180deg, #34c869, #079242); }
+.shop-back:focus-visible, .shop-places button:focus-visible, .shop-paper-close:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+/* The thumb pad for walking on a touch screen. */
+.walk-pad { position: absolute; left: 18px; bottom: 132px; z-index: 2; width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; touch-action: none; }
+.walk-pad-knob { width: 38px; height: 38px; border-radius: 50%; background: var(--text); opacity: .85; pointer-events: none; }
+/* The printed paper, laid over the room. */
+.shop-paper { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px 14px; overflow-y: auto; background: rgba(7,8,11,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* The sheet is one of the paper's cards, made solid so the room does not show through the print. */
+.shop-paper .shop-paper-sheet { width: min(560px, 100%); margin: auto; padding: 22px 26px 24px; overflow: visible; background: var(--surface); box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: paper-arrive .45s cubic-bezier(.2,.8,.2,1) both; }
+.aero .shop-paper .shop-paper-sheet { background: #f7fdff; }
+.shop-paper-close { float: right; width: 34px; height: 34px; margin: -6px -10px 8px 10px; display: grid; place-items: center; border: 1px solid var(--news-hairline); border-radius: 10px; color: var(--news-ink); background: transparent; cursor: pointer; transition: color .2s, background .2s; }
+.shop-paper-close:hover { color: var(--ink); background: var(--news-ink); }
+.shop-paper-sheet .paper-slip { clear: both; }
+
 .hero { padding: 66px 4vw 56px; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(280px,.75fr); gap: 44px 7vw; align-items: center; position: relative; overflow: hidden; }
 .hero-copy { position: relative; z-index: 2; }
 .data-pixel-arc-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
@@ -362,9 +407,16 @@ button, input, textarea { font: inherit; }
 .paper-steps p, .paper-prize p { margin: 0; font: 400 14.5px/1.5 'Newsreader', Georgia, serif; }
 .paper-prize { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1fr); gap: 8px 24px; align-items: start; margin-top: 20px; padding: 14px 16px; border: 1px solid var(--news-hairline); border-radius: 12px; }
 .paper-prize h3 { margin: 3px 0 0; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+/* The way into the 3D shop, at the foot of page two. */
+.paper-door { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 18px; align-items: center; margin-top: 14px; padding: 14px 16px; border: 1px solid var(--news-hairline); border-radius: 12px; background: linear-gradient(90deg, rgba(155,140,255,.14), rgba(126,231,220,.04)); transition: border-color .25s, background .25s; }
+.paper-door:hover { border-color: var(--violet); background: linear-gradient(90deg, rgba(155,140,255,.24), rgba(126,231,220,.08)); }
+.paper-door span { color: var(--cyan); font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+.paper-door b { font: 700 1.1rem/1.2 'Playfair Display', serif; }
+.paper-door svg { color: var(--news-muted); transition: transform .25s, color .25s; }
+.paper-door:hover svg { color: var(--news-ink); transform: translate(2px, -2px); }
 /* Playfair Display's default numerals are old-style, which reads badly in headlines such as "600+ votes" and "7 million".
    This has to come after the rules above: each sets `font` in shorthand, and the shorthand resets font-variant-numeric. */
-.paper-masthead, .paper-front h2, .paper-issue-head h3, .paper-vote h4, .paper-made b, .paper-steps span, .paper-steps h3 { font-variant-numeric: lining-nums; }
+.paper-masthead, .paper-front h2, .paper-issue-head h3, .paper-vote h4, .paper-made b, .paper-steps span, .paper-steps h3, .paper-door b { font-variant-numeric: lining-nums; }
 .section-heading { display: grid; grid-template-columns: .7fr 1.4fr 1fr; gap: 4vw; align-items: end; margin-bottom: 68px; }
 .section-heading > p { align-self: start; margin: 8px 0; color: var(--cyan); font: 400 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .13em; }
 .section-heading h2 { margin: 0; font-size: clamp(2.7rem,5vw,5rem); font-weight: 500; line-height: .98; letter-spacing: -.055em; }
@@ -476,6 +528,7 @@ button, input, textarea { font: inherit; }
 @keyframes drift { to { transform: translate3d(2rem,3rem,0) scale(1.08); } }
 @keyframes float { 50% { transform: translateY(-12px); } }
 @keyframes pulse { 50% { opacity: .45; transform: scale(.75); } }
+@keyframes paper-arrive { from { opacity: 0; transform: translateY(26px) rotate(-1.5deg); } }
 @keyframes paper-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
 @media (max-width: 1060px) {
@@ -518,6 +571,17 @@ button, input, textarea { font: inherit; }
   .nav-links { justify-self: center; }
   .nav-link { min-height: 38px; display: inline-flex; align-items: center; padding: 8px; font-size: 10px; }
   .nav-contact { width: 36px; height: 36px; padding: 0; justify-content: center; font-size: 0; }
+  .paper-door { grid-template-columns: minmax(0,1fr) auto; gap: 6px 14px; }
+  .paper-door span { grid-column: 1 / -1; }
+  .shop-top { top: 10px; padding: 0 10px; }
+  /* Out of sight on a phone to save room, but still there for a screen reader. */
+  .shop-title { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .shop-bottom { bottom: 10px; padding: 0 10px; }
+  .shop-caption { font-size: 12.5px; }
+  .shop-places button { min-height: 38px; padding: 0 10px; font-size: 10.5px; }
+  .walk-pad { left: 12px; bottom: 176px; }
+  .shop-paper .shop-paper-sheet { padding: 18px 18px 20px; }
+  .shop-paper-close { margin-right: -6px; }
   .hero { padding: 64px 12px 64px; grid-template-columns: 1fr; gap: 58px; }
   .hero h1 { font-size: clamp(3rem,15vw,5rem); overflow-wrap: anywhere; }
   .hero-deck { font-size: 1rem; line-height: 1.65; }
