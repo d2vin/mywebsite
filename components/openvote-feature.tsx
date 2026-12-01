@@ -8,7 +8,7 @@ const stats = [
 ];
 
 const OpenVoteFeature = () => (
-  <section className="feature-section feature-section--lead" id="openvote" aria-labelledby="openvote-heading">
+  <section className="feature-section" id="openvote" aria-labelledby="openvote-heading">
     <div className="feature-heading">
       <div>
         <p className="feature-kicker"><span className="live-dot" /> Featured project</p>
