@@ -1,7 +1,7 @@
 import type { NextPage } from 'next';
 import Head from 'next/head';
-import PocketPaper from '../components/pocket-paper';
 import Masthead from '../components/masthead';
+import PocketPaper from '../components/pocket-paper';
 import Layout from '../components/layout';
 import OpenVoteFeature from '../components/openvote-feature';
 import DowntownYogurt from '../components/downtown-yogurt';
@@ -25,8 +25,8 @@ const Home: NextPage<{ githubActivity: GithubActivityData | null }> = ({ githubA
         <meta property="og:description" content={description} />
       </Head>
       <Layout>
-        <PocketPaper />
         <Masthead />
+        <PocketPaper />
         <OpenVoteFeature />
         <DowntownYogurt />
         <LetterheadFeature />

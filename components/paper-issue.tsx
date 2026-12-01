@@ -7,7 +7,7 @@ type Strings = (typeof STRINGS)[Language];
 const Vote = ({ vote, language, t, lead = false }: { vote: PaperVote; language: Language; t: Strings; lead?: boolean }) => (
   <div className={`paper-vote${lead ? ' paper-vote--lead' : ''}`}>
     <p className="paper-vote-meta">{vote.chamber === 'house' ? t.house : t.senate} · {vote.date[language]}</p>
-    <h3>{vote.headline[language]}</h3>
+    <h4>{vote.headline[language]}</h4>
     <p className="paper-vote-result"><b>{vote.outcome === 'passed' ? t.passed : t.rejected}</b> {vote.yea}–{vote.nay}</p>
     <p className="paper-vote-members">
       <span>{vote.chamber === 'house' ? t.representative : t.senators}</span>
@@ -64,7 +64,7 @@ const PaperIssue = () => {
       <article key={`${topic}-${language}`} className="paper-issue" lang={languageOption?.htmlLang}>
         <header className="paper-issue-head">
           <p>{t.paperOn}</p>
-          <h2>{topicOption?.name[language]}</h2>
+          <h3>{topicOption?.name[language]}</h3>
           <p>{t.printedFor}</p>
         </header>
         <Vote vote={lead} language={language} t={t} lead />

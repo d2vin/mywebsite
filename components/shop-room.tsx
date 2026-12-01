@@ -401,7 +401,7 @@ const ShopRoom = () => {
 
       {paperOpen && (
         <div className="shop-paper" onClick={(event) => { if (event.target === event.currentTarget) closePaper(); }}>
-          <div ref={sheetRef} className="paper-page shop-paper-sheet" role="dialog" aria-modal="true" aria-label="Your pocket paper">
+          <div ref={sheetRef} className="feature-card paper shop-paper-sheet" role="dialog" aria-modal="true" aria-label="Your pocket paper">
             <button ref={closeRef} type="button" className="shop-paper-close" onClick={closePaper} aria-label="Put the paper down"><X size={16} /></button>
             <PaperIssue />
           </div>

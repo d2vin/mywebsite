@@ -93,103 +93,6 @@ button, input, textarea { font: inherit; }
 .aero .ambient-one { background: #fff36d; }
 .aero .ambient-two { background: #35ce68; }
 
-/* The pocket newspaper: the David Prize submission laid out as an open paper. It stays newsprint in every theme. */
-.paper-hero, .shop-paper-sheet { --newsprint: #f3eee1; --news-ink: #17140f; --news-muted: #5f594e; --news-rule: rgba(23,20,15,.82); --news-hairline: rgba(23,20,15,.3); --news-spot: #b5301a; }
-.paper-hero { padding: 28px 4vw 64px; position: relative; }
-.paper-spread { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); box-shadow: 0 34px 90px rgba(0,0,0,.55); }
-/* Two more sheets underneath, slightly askew. */
-.paper-spread::before, .paper-spread::after { content: ''; position: absolute; inset: 0; z-index: -1; background: #e4dccb; }
-.paper-spread::before { transform: rotate(.7deg) translate(4px, 5px); }
-.paper-spread::after { background: #ebe4d4; transform: rotate(-.45deg) translate(-3px, 3px); }
-.paper-page { position: relative; min-width: 0; padding: 20px 30px 24px; color: var(--news-ink); background-color: var(--newsprint); background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.28'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 20% 0, rgba(255,255,255,.5), transparent 60%); }
-/* A faint crease across the middle of each page, where the paper folds down to pocket size. */
-.paper-spread .paper-page::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: linear-gradient(to bottom, rgba(23,20,15,.09), rgba(255,255,255,.4) 55%, transparent); pointer-events: none; }
-/* The shadow that falls into the fold between the two pages. */
-.paper-front { display: flex; flex-direction: column; box-shadow: inset -30px 0 34px -30px rgba(23,20,15,.3); }
-.paper-inside { display: flex; flex-direction: column; border-left: 1px solid rgba(23,20,15,.16); box-shadow: inset 30px 0 34px -30px rgba(23,20,15,.3); }
-/* The fine print sits at the foot of the page however long the issue above it runs. */
-.paper-inside .paper-issue { flex: 1; }
-.paper-folio { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--news-rule); font: 500 9.5px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .14em; }
-.paper-masthead { margin: 9px 0 0; padding-bottom: 9px; border-bottom: 3px double var(--news-rule); text-align: center; font: 900 clamp(1.8rem,3.2vw,2.55rem)/1 'Playfair Display', serif; letter-spacing: -.012em; }
-.paper-headline { position: relative; margin-top: 30px; }
-.paper-hero h1 { margin: 0; font: 800 clamp(3.2rem,6.5vw,5.5rem)/.9 'Playfair Display', serif; letter-spacing: -.035em; }
-.paper-hero h1 em { font-style: italic; font-weight: 700; }
-/* Rubber-stamped onto the front page. */
-.paper-stamp { position: absolute; right: 0; bottom: 6px; width: 122px; margin: 0; padding: 7px 8px 6px; border: 2px solid var(--news-spot); border-radius: 3px; color: var(--news-spot); text-align: center; font: 500 9.5px/1.35 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; transform: rotate(5deg); mix-blend-mode: multiply; opacity: .92; }
-.paper-deck { margin: 18px 0 0; font: italic 500 clamp(1rem,1.45vw,1.14rem)/1.42 'Newsreader', Georgia, serif; text-wrap: pretty; }
-.paper-columns { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--news-rule); columns: 2; column-gap: 24px; column-rule: 1px solid var(--news-hairline); font: 400 14.5px/1.5 'Newsreader', Georgia, serif; }
-.paper-columns p { margin: 0; break-inside: avoid; }
-.paper-columns p:first-child::first-letter { float: left; margin: 5px 7px 0 0; font: 900 3.05em/.72 'Playfair Display', serif; }
-.paper-made { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; margin: 18px 0 0; padding: 0; list-style: none; }
-.paper-made li { position: relative; padding: 9px 10px 10px; border: 1px solid var(--news-rule); }
-.paper-made li + li::before { content: '\2192'; position: absolute; left: -18px; top: 50%; translate: 0 -50%; font: 500 13px 'DM Mono', monospace; }
-.paper-made b { display: block; font: 700 1.02rem/1.1 'Playfair Display', serif; }
-.paper-made span { display: block; margin-top: 4px; color: var(--news-muted); font: 400 9.5px/1.45 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
-.paper-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: auto; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
-.paper-jumps::before { content: ''; flex: 0 0 100%; height: 1px; margin: 18px 0 2px; background: var(--news-rule); }
-.paper-jumps span { margin-right: auto; color: var(--news-muted); }
-.paper-jumps a { display: inline-flex; align-items: center; gap: 5px; padding-bottom: 2px; border-bottom: 1px solid currentColor; transition: color .2s; }
-.paper-jumps a:hover, .paper-vote-source:hover { color: var(--news-spot); }
-.paper-hero a:focus-visible, .shop-paper-sheet a:focus-visible, .paper-slip input:focus-visible { outline: 2px solid var(--news-spot); outline-offset: 3px; }
-/* The order slip: pick a topic and a language, and the inside page prints again. */
-.paper-slip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 9px 12px; border: 1.5px dashed var(--news-rule); font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
-.paper-slip-title { padding: 2px 6px; color: var(--newsprint); background: var(--news-ink); }
-.paper-slip [role='radiogroup'] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.paper-slip [role='radiogroup'] > span { color: var(--news-muted); }
-.paper-slip label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.paper-slip input { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; margin: 0; border: 1.5px solid var(--news-ink); border-radius: 0; background: transparent; cursor: pointer; }
-.paper-slip input:checked { background: var(--news-ink); box-shadow: inset 0 0 0 2px var(--newsprint); }
-.paper-slip label:hover span { text-decoration: underline; text-underline-offset: 3px; }
-/* Each new issue rolls out top to bottom, the way it would come off the printer. */
-.paper-issue { animation: paper-print .85s steps(17, end) both; }
-.paper-issue-head { margin-top: 14px; padding-bottom: 10px; border-bottom: 3px double var(--news-rule); }
-.paper-issue-head p, .paper-vote-meta { margin: 0; color: var(--news-muted); font: 500 9.5px/1.5 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
-.paper-issue-head h2 { margin: 3px 0 7px; font: 900 clamp(2.5rem,4.8vw,3.75rem)/.94 'Playfair Display', serif; letter-spacing: -.03em; }
-.paper-vote { min-width: 0; padding-top: 12px; }
-.paper-vote h3 { margin: 5px 0 0; font: 700 1.04rem/1.16 'Playfair Display', serif; letter-spacing: -.01em; text-wrap: balance; }
-.paper-vote--lead h3 { font-size: clamp(1.4rem,2.45vw,1.85rem); line-height: 1.07; }
-.paper-vote-result { margin: 8px 0 0; font: 400 14px/1.3 'Newsreader', Georgia, serif; }
-.paper-vote-result b { font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: .86em; }
-.paper-vote-members { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin: 8px 0 0; font: 500 9.5px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
-.paper-vote-members > span { color: var(--news-muted); }
-.paper-member { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
-.paper-member i { padding: 2px 5px; border: 1px solid var(--news-ink); font-style: normal; }
-.paper-member--yea i { color: var(--newsprint); background: var(--news-ink); }
-.paper-member--notVoting i { border-style: dashed; color: var(--news-muted); }
-.paper-vote-official { margin: 8px 0 0; color: var(--news-muted); font: 400 9.5px/1.5 'DM Mono', monospace; }
-.paper-vote-official span:first-child { text-transform: uppercase; letter-spacing: .08em; }
-.paper-vote-official span:first-child::after { content: ':'; }
-.paper-vote-source { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; border-bottom: 1px solid var(--news-hairline); font: 400 9.5px 'DM Mono', monospace; transition: color .2s; }
-.paper-briefs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 13px; border-top: 1px solid var(--news-rule); }
-.paper-briefs .paper-vote:first-child { padding-right: 18px; }
-.paper-briefs .paper-vote + .paper-vote { padding-left: 18px; border-left: 1px solid var(--news-hairline); }
-.paper-issue-foot { margin: 14px 0 0; padding-top: 9px; border-top: 1px solid var(--news-rule); text-align: center; font: italic 400 13.5px 'Newsreader', Georgia, serif; }
-.paper-issue:lang(zh) .paper-issue-foot { font-style: normal; }
-.paper-fineprint { margin: 12px 0 0; color: var(--news-muted); text-align: center; font: 400 9.5px/1.5 'DM Mono', monospace; }
-/* Page two: how the shop works and what the prize pays for. */
-.paper-plan { margin-top: 26px; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
-.paper-steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin: 0; padding: 16px 0 0; list-style: none; }
-.paper-steps li { padding: 0 20px; border-left: 1px solid var(--news-hairline); }
-.paper-steps li:first-child { padding-left: 0; border-left: 0; }
-.paper-steps li:last-child { padding-right: 0; }
-.paper-steps span { display: block; font: 900 2.3rem/1 'Playfair Display', serif; }
-.paper-steps h3 { margin: 6px 0; font: 700 1.2rem/1.1 'Playfair Display', serif; letter-spacing: -.01em; }
-.paper-steps p, .paper-prize p { margin: 0; font: 400 14.5px/1.5 'Newsreader', Georgia, serif; }
-.paper-prize { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1fr); gap: 8px 24px; align-items: start; margin-top: 18px; padding: 14px 16px; border: 1px solid var(--news-rule); }
-.paper-prize h3 { margin: 3px 0 0; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
-/* The way into the 3D shop, at the foot of page two. */
-.paper-door { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 18px; align-items: center; margin-top: 12px; padding: 14px 16px; color: var(--newsprint); background: var(--news-ink); transition: background .2s; }
-.paper-door:hover { background: var(--news-spot); }
-.paper-door span { font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
-.paper-door b { font: 700 1.1rem/1.2 'Playfair Display', serif; }
-/* Playfair Display's default numerals are old-style, which reads badly in headlines such as "600+ votes" and "7 million".
-   This has to come after the rules above: each sets `font` in shorthand, and the shorthand resets font-variant-numeric. */
-.paper-masthead, .paper-hero h1, .paper-issue-head h2, .paper-vote h3, .paper-made b, .paper-steps span, .paper-steps h3, .paper-door b { font-variant-numeric: lining-nums; }
-.light .paper-spread { box-shadow: 0 26px 70px rgba(28,33,43,.2); }
-.light .paper-plan { box-shadow: 0 20px 56px rgba(28,33,43,.16); }
-.aero .paper-spread { box-shadow: 0 26px 70px rgba(0,91,150,.26); }
-.aero .paper-plan { box-shadow: 0 20px 56px rgba(0,91,150,.2); }
-
 /* The bookshop: a 3D room that fills the window, with the page's controls laid over it. */
 .shop-stage { position: fixed; inset: 0; overflow: hidden; background: #efe8da; color: #17140f; }
 .dark .shop-stage { background: #07080b; }
@@ -228,9 +131,11 @@ button, input, textarea { font: inherit; }
 .walk-pad-knob { width: 38px; height: 38px; border-radius: 50%; background: var(--text); opacity: .85; pointer-events: none; }
 /* The printed paper, laid over the room. */
 .shop-paper { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px 14px; overflow-y: auto; background: rgba(7,8,11,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.shop-paper-sheet { width: min(560px, 100%); margin: auto; padding: 22px 26px 22px; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: paper-arrive .45s cubic-bezier(.2,.8,.2,1) both; }
-.shop-paper-close { float: right; width: 34px; height: 34px; margin: -8px -12px 6px 10px; display: grid; place-items: center; border: 1.5px solid var(--news-ink); color: var(--news-ink); background: transparent; cursor: pointer; }
-.shop-paper-close:hover { color: var(--newsprint); background: var(--news-ink); }
+/* The sheet is one of the paper's cards, made solid so the room does not show through the print. */
+.shop-paper .shop-paper-sheet { width: min(560px, 100%); margin: auto; padding: 22px 26px 24px; overflow: visible; background: var(--surface); box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: paper-arrive .45s cubic-bezier(.2,.8,.2,1) both; }
+.aero .shop-paper .shop-paper-sheet { background: #f7fdff; }
+.shop-paper-close { float: right; width: 34px; height: 34px; margin: -6px -10px 8px 10px; display: grid; place-items: center; border: 1px solid var(--news-hairline); border-radius: 10px; color: var(--news-ink); background: transparent; cursor: pointer; transition: color .2s, background .2s; }
+.shop-paper-close:hover { color: var(--ink); background: var(--news-ink); }
 .shop-paper-sheet .paper-slip { clear: both; }
 
 .hero { padding: 66px 4vw 56px; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(280px,.75fr); gap: 44px 7vw; align-items: center; position: relative; overflow: hidden; }
@@ -245,8 +150,8 @@ button, input, textarea { font: inherit; }
 .light .hero-pill:hover { background: rgba(17,19,26,.05); }
 .aero .hero-pill:hover { color: #07365a; background: rgba(255,255,255,.72); }
 .hero-pill:focus-visible, .button:focus-visible, .highlight:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
-.hero h2 { margin: 0; max-width: 760px; font-size: clamp(3.7rem, 7.5vw, 7.2rem); line-height: .93; letter-spacing: -.07em; font-weight: 500; }
-.hero h2 em, .section-heading h2 em { color: var(--violet); font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: -.04em; }
+.hero h1 { margin: 0; max-width: 760px; font-size: clamp(3.7rem, 7.5vw, 7.2rem); line-height: .93; letter-spacing: -.07em; font-weight: 500; }
+.hero h1 em, .section-heading h2 em { color: var(--violet); font-family: 'Playfair Display', serif; font-weight: 500; letter-spacing: -.04em; }
 .hero-deck { max-width: 620px; margin: 34px 0 0; position: relative; color: #c3c6cd; font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: 1.75; text-wrap: pretty; }
 /* Dark mode only: a soft pool of shadow keeps the intro readable where the animated arc runs bright behind it. */
 .hero-deck::before { content: ''; position: absolute; inset: -14px -26px; z-index: -1; border-radius: 40px; background: rgba(3,3,8,.62); filter: blur(22px); pointer-events: none; }
@@ -290,7 +195,7 @@ button, input, textarea { font: inherit; }
 
 .work-section { padding: 120px 4vw 140px; position: relative; }
 /* The hero's links scroll down, which tucks the nav away, so land at the section's top rather than leaving room for the nav (cancels html scroll-padding-top). */
-#work, #about, #plan, .feature-section { scroll-margin-top: calc(-1 * (var(--nav-top) + var(--nav-height))); }
+#work, #plan, .feature-section { scroll-margin-top: calc(-1 * (var(--nav-top) + var(--nav-height))); }
 .work-section::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(7,8,11,.84); -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); pointer-events: none; }
 .github-section { padding: 118px 4vw 126px; border-bottom: 1px solid var(--line); position: relative; }
 .github-section::before, .feature-section::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(7,8,11,.84); -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); pointer-events: none; }
@@ -357,7 +262,7 @@ button, input, textarea { font: inherit; }
 .retitle-official { position: relative; padding-right: 44px; border-right: 1px solid var(--line); }
 .retitle-official p { color: var(--muted); font: 400 clamp(.95rem,1.45vw,1.15rem)/1.65 'DM Mono', monospace; }
 .retitle-plain { padding-left: 48px; }
-.retitle-plain, .any-wordmark { background: linear-gradient(115deg, rgba(155,140,255,.13), rgba(126,231,220,.04) 70%); }
+.retitle-plain, .any-wordmark, .paper-inside { background: linear-gradient(115deg, rgba(155,140,255,.13), rgba(126,231,220,.04) 70%); }
 .retitle-plain .retitle-meta span:first-child { color: var(--cyan); }
 .retitle-plain p { font-size: clamp(1.7rem,3.2vw,2.75rem); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
 /* Sits on the divider between the two titles: the right edge here, the bottom edge once they stack on a phone. */
@@ -370,10 +275,10 @@ button, input, textarea { font: inherit; }
 .openvote-actions { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 22px 28px; }
 .openvote-actions .button { justify-content: space-between; }
 .light .openvote-card, .light .feature-card { background: rgba(17,19,26,.025); }
-.light .retitle-plain, .light .any-wordmark { background: linear-gradient(115deg, rgba(101,85,217,.1), rgba(8,126,120,.04) 70%); }
+.light .retitle-plain, .light .any-wordmark, .light .paper-inside { background: linear-gradient(115deg, rgba(101,85,217,.1), rgba(8,126,120,.04) 70%); }
 .light .retitle-arrow { color: #fff; box-shadow: 0 6px 20px rgba(8,126,120,.25); }
 .aero .openvote-card, .aero .feature-card { border-color: rgba(255,255,255,.78); background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(211,244,255,.46)); box-shadow: inset 0 1px 0 #fff, 0 24px 70px rgba(0,103,163,.14); }
-.aero .retitle-plain, .aero .any-wordmark { background: linear-gradient(115deg, rgba(255,255,255,.7), rgba(54,203,102,.14) 80%); }
+.aero .retitle-plain, .aero .any-wordmark, .aero .paper-inside { background: linear-gradient(115deg, rgba(255,255,255,.7), rgba(54,203,102,.14) 80%); }
 .aero .retitle-arrow { color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 18px rgba(0,116,61,.25); }
 .feature-heading h2 em { white-space: nowrap; }
 .feature-section--pink .feature-kicker, .feature-section--pink .feature-heading h2 em { color: var(--pink); }
@@ -418,6 +323,100 @@ button, input, textarea { font: inherit; }
 .any-facts dt { color: var(--muted); font: 400 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
 .any-facts dd { margin: 0; font-size: 15px; font-weight: 600; text-align: right; }
 .any-side .button { justify-content: space-between; }
+/* The pocket newspaper: the David Prize submission, laid out as an open paper inside one of the site's cards.
+   The page and the ink come from the theme, and the accents from the rest of the site: a cyan kicker, and violet for the word in italics. */
+/* It has no heading of its own above the card, so it sits closer to the intro than the other sections do. */
+.paper-section { padding-top: 48px; }
+/* A little more solid than the other cards, so the small print isn't read against the animated background. */
+.paper { --news-ink: var(--text); --news-muted: var(--muted); --news-rule: rgba(245,245,242,.56); --news-hairline: var(--line-bright); --news-fold: rgba(0,0,0,.4); color: var(--news-ink); background: linear-gradient(180deg, rgba(18,21,28,.8), rgba(13,15,20,.74)); }
+.light .paper { --news-rule: rgba(17,19,26,.74); --news-fold: rgba(17,19,26,.07); background: var(--surface); }
+.aero .paper { --news-rule: rgba(7,54,90,.62); --news-fold: rgba(0,91,150,.1); background: linear-gradient(145deg, rgba(255,255,255,.86), rgba(226,247,255,.68)); }
+.paper-spread { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.paper-page { min-width: 0; padding: 26px 32px 30px; }
+/* The fold between the two pages: a hairline, with a little shadow falling into it from either side. */
+.paper-front { display: flex; flex-direction: column; box-shadow: inset -30px 0 34px -30px var(--news-fold); }
+.paper-inside { display: flex; flex-direction: column; border-left: 1px solid var(--line); box-shadow: inset 30px 0 34px -30px var(--news-fold); }
+/* The fine print sits at the foot of the page however long the issue above it runs. */
+.paper-inside .paper-issue { flex: 1; }
+.paper-folio { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding-bottom: 9px; border-bottom: 1px solid var(--news-rule); color: var(--news-muted); font: 400 9.5px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .14em; }
+.paper-masthead { margin: 10px 0 0; padding-bottom: 10px; border-bottom: 3px double var(--news-rule); text-align: center; font: 900 clamp(1.8rem,3.2vw,2.55rem)/1 'Playfair Display', serif; letter-spacing: -.012em; }
+.paper-kicker { margin: 30px 0 14px; }
+.paper-front h2 { margin: 0; font: 800 clamp(3.2rem,6.5vw,5.5rem)/.9 'Playfair Display', serif; letter-spacing: -.035em; }
+.paper-front h2 em { color: var(--violet); font-style: italic; font-weight: 700; }
+.paper-deck { margin: 20px 0 0; font: italic 500 clamp(1rem,1.45vw,1.14rem)/1.42 'Newsreader', Georgia, serif; text-wrap: pretty; }
+.paper-columns { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--news-rule); columns: 2; column-gap: 26px; column-rule: 1px solid var(--news-hairline); font: 400 14.5px/1.5 'Newsreader', Georgia, serif; }
+.paper-columns p { margin: 0; break-inside: avoid; }
+.paper-columns p:first-child::first-letter { float: left; margin: 5px 7px 0 0; font: 900 3.05em/.72 'Playfair Display', serif; }
+/* Where a paper comes from, in three steps. The arrows sit on the dividers between them. */
+.paper-made { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 20px 0 0; padding: 0; list-style: none; border: 1px solid var(--news-hairline); border-radius: 12px; }
+.paper-made li { position: relative; padding: 11px 14px 12px; }
+.paper-made li + li { border-left: 1px solid var(--news-hairline); }
+.paper-made li + li::before { content: '\2192'; position: absolute; left: 0; top: 50%; translate: -50% -50%; width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--news-hairline); border-radius: 50%; color: var(--news-muted); background: var(--surface); font: 500 11px/1 'DM Mono', monospace; }
+.paper-made b { display: block; font: 700 1.02rem/1.1 'Playfair Display', serif; }
+.paper-made span { display: block; margin-top: 4px; color: var(--news-muted); font: 400 9.5px/1.45 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
+.paper-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: auto; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.paper-jumps::before { content: ''; flex: 0 0 100%; height: 1px; margin: 20px 0 4px; background: var(--news-rule); }
+.paper-jumps span { margin-right: auto; color: var(--news-muted); }
+.paper-jumps a { display: inline-flex; align-items: center; gap: 5px; padding-bottom: 2px; border-bottom: 1px solid currentColor; transition: color .25s; }
+.paper-jumps a:hover, .paper-vote-source:hover { color: var(--cyan); }
+.paper a:focus-visible, .paper-slip input:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+/* The order slip: pick a topic and a language, and the inside page prints again. */
+.paper-slip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 12px; border: 1px dashed var(--news-rule); border-radius: 12px; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.paper-slip-title { padding: 3px 7px; border-radius: 5px; color: var(--ink); background: var(--news-ink); }
+.paper-slip [role='radiogroup'] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.paper-slip [role='radiogroup'] > span { color: var(--news-muted); }
+.paper-slip label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+/* The tick is the box's own background, held inside its padding. */
+.paper-slip input { appearance: none; -webkit-appearance: none; width: 13px; height: 13px; margin: 0; padding: 2px; border: 1.5px solid var(--news-ink); border-radius: 3px; background: transparent; cursor: pointer; }
+.paper-slip input:checked { border-color: var(--cyan); background: var(--cyan) content-box; }
+.paper-slip label:hover span { text-decoration: underline; text-underline-offset: 3px; }
+/* Each new issue rolls out top to bottom, the way it would come off the printer. */
+.paper-issue { animation: paper-print .85s steps(17, end) both; }
+.paper-issue-head { margin-top: 16px; padding-bottom: 10px; border-bottom: 3px double var(--news-rule); }
+.paper-issue-head p, .paper-vote-meta { margin: 0; color: var(--news-muted); font: 400 9.5px/1.5 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.paper-issue-head h3 { margin: 3px 0 7px; font: 900 clamp(2.5rem,4.8vw,3.75rem)/.94 'Playfair Display', serif; letter-spacing: -.03em; }
+.paper-vote { min-width: 0; padding-top: 12px; }
+.paper-vote h4 { margin: 5px 0 0; font: 700 1.04rem/1.16 'Playfair Display', serif; letter-spacing: -.01em; text-wrap: balance; }
+.paper-vote--lead h4 { font-size: clamp(1.4rem,2.45vw,1.85rem); line-height: 1.07; }
+.paper-vote-result { margin: 8px 0 0; font: 400 14px/1.3 'Newsreader', Georgia, serif; }
+.paper-vote-result b { font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: .86em; }
+.paper-vote-members { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin: 8px 0 0; font: 500 9.5px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.paper-vote-members > span { color: var(--news-muted); }
+.paper-member { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.paper-member i { padding: 2px 5px; border: 1px solid var(--news-ink); border-radius: 4px; font-style: normal; }
+.paper-member--yea i { color: var(--ink); background: var(--news-ink); }
+.paper-member--notVoting i { border-style: dashed; color: var(--news-muted); }
+.paper-vote-official { margin: 8px 0 0; color: var(--news-muted); font: 400 9.5px/1.5 'DM Mono', monospace; }
+.paper-vote-official span:first-child { text-transform: uppercase; letter-spacing: .08em; }
+.paper-vote-official span:first-child::after { content: ':'; }
+.paper-vote-source { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; border-bottom: 1px solid var(--news-hairline); font: 400 9.5px 'DM Mono', monospace; transition: color .25s; }
+.paper-briefs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 13px; border-top: 1px solid var(--news-rule); }
+.paper-briefs .paper-vote:first-child { padding-right: 18px; }
+.paper-briefs .paper-vote + .paper-vote { padding-left: 18px; border-left: 1px solid var(--news-hairline); }
+.paper-issue-foot { margin: 14px 0 0; padding-top: 9px; border-top: 1px solid var(--news-rule); text-align: center; font: italic 400 13.5px 'Newsreader', Georgia, serif; }
+.paper-issue:lang(zh) .paper-issue-foot { font-style: normal; }
+.paper-fineprint { margin: 12px 0 0; color: var(--news-muted); text-align: center; font: 400 9.5px/1.5 'DM Mono', monospace; }
+/* Page two: how the shop works and what the prize pays for. */
+.paper-plan { border-top: 1px solid var(--line); }
+.paper-steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin: 0; padding: 18px 0 0; list-style: none; }
+.paper-steps li { padding: 0 20px; border-left: 1px solid var(--news-hairline); }
+.paper-steps li:first-child { padding-left: 0; border-left: 0; }
+.paper-steps li:last-child { padding-right: 0; }
+.paper-steps span { display: block; font: 900 2.3rem/1 'Playfair Display', serif; }
+.paper-steps h3 { margin: 6px 0; font: 700 1.2rem/1.1 'Playfair Display', serif; letter-spacing: -.01em; }
+.paper-steps p, .paper-prize p { margin: 0; font: 400 14.5px/1.5 'Newsreader', Georgia, serif; }
+.paper-prize { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1fr); gap: 8px 24px; align-items: start; margin-top: 20px; padding: 14px 16px; border: 1px solid var(--news-hairline); border-radius: 12px; }
+.paper-prize h3 { margin: 3px 0 0; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+/* The way into the 3D shop, at the foot of page two. */
+.paper-door { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 18px; align-items: center; margin-top: 14px; padding: 14px 16px; border: 1px solid var(--news-hairline); border-radius: 12px; background: linear-gradient(90deg, rgba(155,140,255,.14), rgba(126,231,220,.04)); transition: border-color .25s, background .25s; }
+.paper-door:hover { border-color: var(--violet); background: linear-gradient(90deg, rgba(155,140,255,.24), rgba(126,231,220,.08)); }
+.paper-door span { color: var(--cyan); font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .12em; }
+.paper-door b { font: 700 1.1rem/1.2 'Playfair Display', serif; }
+.paper-door svg { color: var(--news-muted); transition: transform .25s, color .25s; }
+.paper-door:hover svg { color: var(--news-ink); transform: translate(2px, -2px); }
+/* Playfair Display's default numerals are old-style, which reads badly in headlines such as "600+ votes" and "7 million".
+   This has to come after the rules above: each sets `font` in shorthand, and the shorthand resets font-variant-numeric. */
+.paper-masthead, .paper-front h2, .paper-issue-head h3, .paper-vote h4, .paper-made b, .paper-steps span, .paper-steps h3, .paper-door b { font-variant-numeric: lining-nums; }
 .section-heading { display: grid; grid-template-columns: .7fr 1.4fr 1fr; gap: 4vw; align-items: end; margin-bottom: 68px; }
 .section-heading > p { align-self: start; margin: 8px 0; color: var(--cyan); font: 400 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .13em; }
 .section-heading h2 { margin: 0; font-size: clamp(2.7rem,5vw,5rem); font-weight: 500; line-height: .98; letter-spacing: -.055em; }
@@ -538,14 +537,10 @@ button, input, textarea { font: inherit; }
   .popup-note-shops { display: none; }
 }
 
-@media (max-width: 1140px) {
-  .paper-stamp { position: static; display: inline-block; width: auto; margin-top: 14px; transform: rotate(-2deg); }
-}
-
 @media (max-width: 980px) {
   .paper-spread { grid-template-columns: 1fr; }
-  .paper-front { box-shadow: inset 0 -30px 34px -30px rgba(23,20,15,.3); }
-  .paper-inside { border-left: 0; border-top: 1px solid rgba(23,20,15,.16); box-shadow: inset 0 30px 34px -30px rgba(23,20,15,.3); }
+  .paper-front { box-shadow: inset 0 -30px 34px -30px var(--news-fold); }
+  .paper-inside { border-left: 0; border-top: 1px solid var(--line); box-shadow: inset 0 30px 34px -30px var(--news-fold); }
   .paper-steps { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 20px; }
   .paper-steps li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .paper-steps li:nth-child(even) { padding-right: 0; }
@@ -576,7 +571,6 @@ button, input, textarea { font: inherit; }
   .nav-links { justify-self: center; }
   .nav-link { min-height: 38px; display: inline-flex; align-items: center; padding: 8px; font-size: 10px; }
   .nav-contact { width: 36px; height: 36px; padding: 0; justify-content: center; font-size: 0; }
-  .paper-hero { padding: 16px 12px 52px; }
   .paper-door { grid-template-columns: minmax(0,1fr) auto; gap: 6px 14px; }
   .paper-door span { grid-column: 1 / -1; }
   .shop-top { top: 10px; padding: 0 10px; }
@@ -586,22 +580,10 @@ button, input, textarea { font: inherit; }
   .shop-caption { font-size: 12.5px; }
   .shop-places button { min-height: 38px; padding: 0 10px; font-size: 10.5px; }
   .walk-pad { left: 12px; bottom: 176px; }
-  .shop-paper-sheet { padding: 18px 18px 20px; }
+  .shop-paper .shop-paper-sheet { padding: 18px 18px 20px; }
   .shop-paper-close { margin-right: -6px; }
-  .paper-page { padding: 16px 18px 22px; }
-  .paper-headline { margin-top: 24px; }
-  .paper-hero h1 { font-size: clamp(3rem,16vw,4.6rem); }
-  .paper-columns { columns: 1; }
-  .paper-made { grid-template-columns: 1fr; gap: 20px; }
-  .paper-made li + li::before { content: '\2193'; left: 50%; top: -18px; translate: -50% 0; }
-  .paper-columns p + p { margin-top: 10px; }
-  .paper-briefs { grid-template-columns: 1fr; }
-  .paper-briefs .paper-vote:first-child { padding-right: 0; padding-bottom: 14px; }
-  .paper-briefs .paper-vote + .paper-vote { padding-left: 0; border-left: 0; border-top: 1px solid var(--news-hairline); }
-  .paper-steps { grid-template-columns: 1fr; }
-  .paper-steps li { padding: 0; border-left: 0; }
   .hero { padding: 64px 12px 64px; grid-template-columns: 1fr; gap: 58px; }
-  .hero h2 { font-size: clamp(3rem,15vw,5rem); overflow-wrap: anywhere; }
+  .hero h1 { font-size: clamp(3rem,15vw,5rem); overflow-wrap: anywhere; }
   .hero-deck { font-size: 1rem; line-height: 1.65; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .button { justify-content: center; min-height: 46px; }
@@ -639,6 +621,26 @@ button, input, textarea { font: inherit; }
   .any-wordmark { min-height: 190px; border-right: 0; border-bottom: 1px solid var(--line); font-size: clamp(5.5rem,34vw,9rem); }
   .any-side { padding: 20px; }
   .any-side .button { min-height: 46px; }
+  .paper-section { padding-top: 28px; }
+  .paper-page { padding: 20px 20px 24px; }
+  .paper-kicker { margin-top: 24px; }
+  .paper-front h2 { font-size: clamp(3rem,16vw,4.6rem); }
+  .paper-columns { columns: 1; }
+  .paper-columns p + p { margin-top: 10px; }
+  .paper-made { grid-template-columns: 1fr; }
+  .paper-made li + li { border-left: 0; border-top: 1px solid var(--news-hairline); }
+  .paper-made li + li::before { content: '\2193'; left: 50%; top: 0; }
+  .paper-jumps span { flex: 0 0 100%; }
+  /* Each choice on the order slip gets a row tall enough for a thumb. */
+  .paper-slip { row-gap: 0; padding-block: 5px; }
+  .paper-slip [role='radiogroup'] { row-gap: 0; }
+  .paper-slip-title { margin-block: 6px; }
+  .paper-slip label { min-height: 32px; }
+  .paper-briefs { grid-template-columns: 1fr; }
+  .paper-briefs .paper-vote:first-child { padding-right: 0; padding-bottom: 14px; }
+  .paper-briefs .paper-vote + .paper-vote { padding-left: 0; border-left: 0; border-top: 1px solid var(--news-hairline); }
+  .paper-steps { grid-template-columns: 1fr; }
+  .paper-steps li { padding: 0; border-left: 0; }
   .popup-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
   .popup-photo, .popup-note { border-radius: 16px; }
   .popup-photo--lead { grid-row: auto; }
