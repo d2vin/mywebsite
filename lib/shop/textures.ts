@@ -1,8 +1,11 @@
+import { ISSUES, STRINGS, formatCount, formatDate, languageOf, topicOf, type Language, type Topic } from '../pocket-paper';
+
 // Every surface in the bookshop is painted here on a canvas: the floor, the
 // walls, the rug, the art, the signs and the pocket paper itself. Nothing is
 // loaded from a file. The lettering uses the site's own fonts, which the room
 // waits for before it paints (see shop-room.tsx); if they never arrive, the
-// browser's serif and monospace stand in.
+// browser's serif and monospace stand in. Scripts those fonts do not cover,
+// such as Chinese, Bengali or Arabic, fall back to the reader's system fonts.
 
 const HEADLINE = "'Playfair Display', Georgia, serif";
 const BODY = "'Newsreader', Georgia, serif";
@@ -210,6 +213,140 @@ export function paperCanvas() {
   return canvas;
 }
 
+/** Break text into lines that fit a width: by words, or by characters for Chinese, which has no spaces. */
+function wrapText(context: CanvasRenderingContext2D, text: string, maxWidth: number, byCharacter: boolean) {
+  const units = byCharacter ? Array.from(text) : text.split(' ');
+  const joiner = byCharacter ? '' : ' ';
+  const lines: string[] = [];
+  let line = '';
+  for (const unit of units) {
+    const next = line ? `${line}${joiner}${unit}` : unit;
+    if (line && context.measureText(next).width > maxWidth) {
+      lines.push(line);
+      line = unit;
+    } else {
+      line = next;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+/** Draw up to `max` lines from the top down, closing with an ellipsis if the text runs over. Returns where it stopped. */
+function drawLines(context: CanvasRenderingContext2D, lines: string[], x: number, y: number, lineHeight: number, max: number) {
+  const shown = lines.slice(0, max);
+  if (lines.length > max) shown[max - 1] = `${shown[max - 1].replace(/[\s,.;:]+$/, '')}…`;
+  shown.forEach((line, index) => context.fillText(line, x, y + index * lineHeight));
+  return y + (shown.length - 1) * lineHeight;
+}
+
+/**
+ * The paper the printer feeds out: the reader's topic, in the reader's language. The same
+ * three votes as the paper that opens over the room afterwards, set small enough to fit a sheet.
+ */
+export function printedSheetCanvas(topic: Topic, language: Language) {
+  const width = 512;
+  const height = 716;
+  const { canvas, context } = makeCanvas(width, height);
+  const random = seeded(9);
+  const t = STRINGS[language];
+  const rtl = languageOf(language).dir === 'rtl';
+  const byCharacter = language === 'zh';
+  // Urdu's Nastaliq script stacks tall, so its lines are set further apart and its type a little smaller.
+  const tall = language === 'ur' ? 1.4 : 1;
+  // Only Latin and Cyrillic have capitals and a true italic; other scripts are set upright as written.
+  const cased = ['en', 'es', 'ht', 'fr', 'pl', 'ru'].includes(language);
+  const caps = (text: string) => (cased ? text.toUpperCase() : text);
+  const [lead, ...briefs] = ISSUES[topic];
+  const left = 34;
+  const right = width - 34;
+  const inner = right - left;
+  context.fillStyle = NEWSPRINT;
+  context.fillRect(0, 0, width, height);
+  context.fillStyle = INK;
+  context.textBaseline = 'alphabetic';
+
+  // The folio and the paper's name stay in English in every edition.
+  context.font = `500 11px ${MONO}`;
+  context.textAlign = 'left';
+  context.fillText('VOL. 1 · NO. 1', left, 44);
+  context.textAlign = 'right';
+  context.fillText('BROOKLYN, N.Y.', right, 44);
+  context.fillRect(left, 54, inner, 2);
+  context.textAlign = 'center';
+  context.font = `900 40px ${HEADLINE}`;
+  context.fillText('The Pocket Paper', width / 2, 98);
+  context.fillRect(left, 110, inner, 2);
+  context.fillRect(left, 115, inner, 1);
+
+  // From here on it is in the reader's language, right to left where the language is.
+  context.direction = rtl ? 'rtl' : 'ltr';
+  context.textAlign = 'start';
+  const start = rtl ? right : left;
+  const muted = 'rgba(23, 20, 15, 0.62)';
+  context.fillStyle = muted;
+  context.font = `500 15px ${BODY}`;
+  context.fillText(t.paperOn, start, 146);
+  context.fillStyle = INK;
+  // The topic as large as it fits.
+  let size = Math.round(62 / tall);
+  context.font = `900 ${size}px ${HEADLINE}`;
+  while (size > 30 && context.measureText(topicOf(topic).name[language]).width > inner) {
+    size -= 2;
+    context.font = `900 ${size}px ${HEADLINE}`;
+  }
+  context.fillText(topicOf(topic).name[language], start, 206);
+  context.fillStyle = muted;
+  context.font = `500 12px ${MONO}`;
+  context.fillText(t.printedFor, start, 230);
+  context.fillStyle = INK;
+  context.fillRect(left, 244, inner, 2);
+  context.fillRect(left, 249, inner, 1);
+
+  const meta = (vote: typeof lead) => caps(`${vote.chamber === 'house' ? t.house : t.senate} · ${formatDate(vote.date, language)}`);
+  const result = (vote: typeof lead) => `${vote.outcome === 'passed' ? t.passed : t.rejected} ${formatCount(vote.yea, language)}–${formatCount(vote.nay, language)}`;
+
+  // The lead vote.
+  context.fillStyle = muted;
+  context.font = `500 12px ${MONO}`;
+  context.fillText(meta(lead), start, 278);
+  context.fillStyle = INK;
+  context.font = `700 ${Math.round(29 / tall)}px ${HEADLINE}`;
+  let y = drawLines(context, wrapText(context, lead.headline[language], inner, byCharacter), start, 314, Math.round(34 * tall), 4);
+  context.font = `500 17px ${BODY}`;
+  context.fillText(result(lead), start, y + 34);
+  context.font = `500 12px ${MONO}`;
+  const members = lead.members.map((member) => `${member.name} ${t.votes[member.vote]}`).join(' · ');
+  context.fillText(`${lead.chamber === 'house' ? t.representative : t.senators}: ${members}`, start, y + 58);
+  y += 78;
+  context.fillRect(left, y, inner, 1.5);
+
+  // The other two, side by side, the first on the right in a right-to-left paper.
+  const gap = 22;
+  const column = (inner - gap) / 2;
+  briefs.forEach((vote, index) => {
+    const x = rtl ? right - index * (column + gap) : left + index * (column + gap);
+    context.fillStyle = muted;
+    context.font = `500 11px ${MONO}`;
+    drawLines(context, wrapText(context, meta(vote), column, byCharacter), x, y + 26, 14, 2);
+    context.fillStyle = INK;
+    context.font = `700 ${Math.round(18 / tall)}px ${HEADLINE}`;
+    const end = drawLines(context, wrapText(context, vote.headline[language], column, byCharacter), x, y + 62, Math.round(22 * tall), 4);
+    context.font = `500 14px ${BODY}`;
+    context.fillText(result(vote), x, end + 26);
+  });
+  context.fillStyle = 'rgba(23, 20, 15, 0.3)';
+  context.fillRect(left + column + gap / 2, y + 12, 1, 150);
+
+  context.fillStyle = INK;
+  context.fillRect(left, height - 60, inner, 1.5);
+  context.textAlign = 'center';
+  context.font = `${cased ? 'italic ' : ''}500 14px ${BODY}`;
+  context.fillText(t.footer, width / 2, height - 34);
+  grain(context, width, height, 3000, random);
+  return canvas;
+}
+
 /** The sign over the counter. */
 export function signCanvas() {
   const width = 1280;
@@ -251,7 +388,7 @@ export function chalkboardCanvas() {
   context.fillText('Name a topic', width / 2, 108);
   context.fillRect(96, 132, width - 192, 3);
   context.font = `500 34px ${MONO}`;
-  ['housing', 'tariffs', 'whatever you', 'care about'].forEach((line, index) => context.fillText(line, width / 2, 214 + index * 62));
+  ['whatever you', 'care about,', 'in whatever', 'language'].forEach((line, index) => context.fillText(line, width / 2, 214 + index * 62));
   context.fillRect(96, 462, width - 192, 3);
   context.font = `italic 500 34px ${BODY}`;
   context.fillText('We print your paper', width / 2, 530);

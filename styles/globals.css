@@ -137,6 +137,25 @@ button, input, textarea { font: inherit; }
 .shop-paper-close { float: right; width: 34px; height: 34px; margin: -6px -10px 8px 10px; display: grid; place-items: center; border: 1px solid var(--news-hairline); border-radius: 10px; color: var(--news-ink); background: transparent; cursor: pointer; transition: color .2s, background .2s; }
 .shop-paper-close:hover { color: var(--ink); background: var(--news-ink); }
 .shop-paper-sheet .paper-slip { clear: both; }
+/* The order slip at the counter: what you care about, in what language, then Done. */
+.shop-paper .shop-order-sheet { position: relative; }
+.shop-order { display: grid; gap: 20px; }
+.shop-order .shop-paper-close { position: absolute; top: 16px; right: 16px; margin: 0; }
+.shop-order .paper-slip-title { justify-self: start; margin: 0; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.shop-order-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+.shop-order-group legend { margin: 0 0 12px; padding: 0; font: 800 clamp(1.45rem,3vw,1.9rem)/1.05 'Playfair Display', serif; letter-spacing: -.02em; }
+.shop-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.shop-chip { position: relative; display: inline-flex; cursor: pointer; }
+.shop-chip input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.shop-chip span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--news-hairline); border-radius: 999px; font: 500 12px 'DM Mono', monospace; transition: color .2s, background .2s, border-color .2s; }
+.shop-chip:hover span { border-color: var(--news-ink); }
+.shop-chip input:checked + span { color: var(--ink); background: var(--news-ink); border-color: var(--news-ink); }
+.shop-chip input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 2px; }
+.shop-order-done { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; color: var(--ink); background: var(--text); font: 600 12px 'DM Mono', monospace; cursor: pointer; transition: transform .25s; }
+.shop-order-done:hover { transform: translateY(-2px); }
+.shop-order-done:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.aero .shop-order-done { color: #fff; background: linear-gradient(180deg, #34c869, #079242); }
+.shop-print-again { width: 100%; margin-top: 18px; }
 
 .hero { padding: 66px 4vw 56px; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(280px,.75fr); gap: 44px 7vw; align-items: center; position: relative; overflow: hidden; }
 .hero-copy { position: relative; z-index: 2; }
@@ -359,22 +378,24 @@ button, input, textarea { font: inherit; }
 .paper-jumps span { margin-right: auto; color: var(--news-muted); }
 .paper-jumps a { display: inline-flex; align-items: center; gap: 5px; padding-bottom: 2px; border-bottom: 1px solid currentColor; transition: color .25s; }
 .paper-jumps a:hover, .paper-vote-source:hover { color: var(--cyan); }
-.paper a:focus-visible, .paper-slip input:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.paper a:focus-visible, .paper-select select:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
 /* The order slip: pick a topic and a language, and the inside page prints again. */
 .paper-slip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 12px; border: 1px dashed var(--news-rule); border-radius: 12px; font: 500 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
 .paper-slip-title { padding: 3px 7px; border-radius: 5px; color: var(--ink); background: var(--news-ink); }
-.paper-slip [role='radiogroup'] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.paper-slip [role='radiogroup'] > span { color: var(--news-muted); }
-.paper-slip label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-/* The tick is the box's own background, held inside its padding. */
-.paper-slip input { appearance: none; -webkit-appearance: none; width: 13px; height: 13px; margin: 0; padding: 2px; border: 1.5px solid var(--news-ink); border-radius: 3px; background: transparent; cursor: pointer; }
-.paper-slip input:checked { border-color: var(--cyan); background: var(--cyan) content-box; }
-.paper-slip label:hover span { text-decoration: underline; text-underline-offset: 3px; }
+/* Each choice is a plain dropdown written onto the slip, so any number of topics and languages fit on one line. */
+.paper-field { display: inline-flex; align-items: center; gap: 8px; color: var(--news-muted); }
+.paper-select { position: relative; display: inline-flex; align-items: center; color: var(--news-ink); }
+.paper-select select { appearance: none; -webkit-appearance: none; margin: 0; padding: 4px 22px 4px 2px; border: 0; border-bottom: 1px dashed var(--news-rule); border-radius: 0; color: inherit; background: transparent; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.paper-select select:hover { border-bottom-style: solid; }
+.paper-select svg { position: absolute; right: 3px; pointer-events: none; }
+/* The open list is the system's own; keep its text dark on light in every theme. */
+.paper-select option { color: #11131a; background: #fff; text-transform: none; }
 /* Each new issue rolls out top to bottom, the way it would come off the printer. */
 .paper-issue { animation: paper-print .85s steps(17, end) both; }
 .paper-issue-head { margin-top: 16px; padding-bottom: 10px; border-bottom: 3px double var(--news-rule); }
 .paper-issue-head p, .paper-vote-meta { margin: 0; color: var(--news-muted); font: 400 9.5px/1.5 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
 .paper-issue-head h3 { margin: 3px 0 7px; font: 900 clamp(2.5rem,4.8vw,3.75rem)/.94 'Playfair Display', serif; letter-spacing: -.03em; }
+.paper-issue-head h3.is-long { font-size: clamp(1.9rem,3.3vw,2.7rem); line-height: 1; overflow-wrap: anywhere; }
 .paper-vote { min-width: 0; padding-top: 12px; }
 .paper-vote h4 { margin: 5px 0 0; font: 700 1.04rem/1.16 'Playfair Display', serif; letter-spacing: -.01em; text-wrap: balance; }
 .paper-vote--lead h4 { font-size: clamp(1.4rem,2.45vw,1.85rem); line-height: 1.07; }
@@ -391,10 +412,17 @@ button, input, textarea { font: inherit; }
 .paper-vote-official span:first-child::after { content: ':'; }
 .paper-vote-source { display: inline-flex; align-items: center; gap: 4px; margin-top: 7px; border-bottom: 1px solid var(--news-hairline); font: 400 9.5px 'DM Mono', monospace; transition: color .25s; }
 .paper-briefs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 13px; border-top: 1px solid var(--news-rule); }
-.paper-briefs .paper-vote:first-child { padding-right: 18px; }
-.paper-briefs .paper-vote + .paper-vote { padding-left: 18px; border-left: 1px solid var(--news-hairline); }
+.paper-briefs .paper-vote:first-child { padding-inline-end: 18px; }
+.paper-briefs .paper-vote + .paper-vote { padding-inline-start: 18px; border-inline-start: 1px solid var(--news-hairline); }
 .paper-issue-foot { margin: 14px 0 0; padding-top: 9px; border-top: 1px solid var(--news-rule); text-align: center; font: italic 400 13.5px 'Newsreader', Georgia, serif; }
-.paper-issue:lang(zh) .paper-issue-foot { font-style: normal; }
+/* Only Latin and Cyrillic have a true italic; other scripts are set upright as written. */
+.paper-issue:is(:lang(zh), :lang(ko), :lang(bn), :lang(ar), :lang(ur)) .paper-issue-foot { font-style: normal; }
+/* Spacing letters apart breaks the joins in Arabic and Urdu, so a right-to-left paper sets them as written. */
+.paper-issue[dir='rtl'], .paper-issue[dir='rtl'] * { letter-spacing: normal !important; }
+/* Urdu's Nastaliq script stacks tall and slanting, so its lines need far more room than other scripts'. */
+.paper-issue:lang(ur) .paper-issue-head h3 { line-height: 1.55; }
+.paper-issue:lang(ur) .paper-vote h4 { line-height: 1.8; }
+.paper-issue:lang(ur) :is(.paper-issue-head p, .paper-vote-meta, .paper-vote-result, .paper-vote-members, .paper-vote-official, .paper-issue-foot) { line-height: 2.1; }
 .paper-fineprint { margin: 12px 0 0; color: var(--news-muted); text-align: center; font: 400 9.5px/1.5 'DM Mono', monospace; }
 /* Page two: how the shop works and what the prize pays for. */
 .paper-plan { border-top: 1px solid var(--line); }
@@ -633,12 +661,11 @@ button, input, textarea { font: inherit; }
   .paper-jumps span { flex: 0 0 100%; }
   /* Each choice on the order slip gets a row tall enough for a thumb. */
   .paper-slip { row-gap: 0; padding-block: 5px; }
-  .paper-slip [role='radiogroup'] { row-gap: 0; }
   .paper-slip-title { margin-block: 6px; }
-  .paper-slip label { min-height: 32px; }
+  .paper-field { min-height: 36px; }
   .paper-briefs { grid-template-columns: 1fr; }
-  .paper-briefs .paper-vote:first-child { padding-right: 0; padding-bottom: 14px; }
-  .paper-briefs .paper-vote + .paper-vote { padding-left: 0; border-left: 0; border-top: 1px solid var(--news-hairline); }
+  .paper-briefs .paper-vote:first-child { padding-inline-end: 0; padding-bottom: 14px; }
+  .paper-briefs .paper-vote + .paper-vote { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--news-hairline); }
   .paper-steps { grid-template-columns: 1fr; }
   .paper-steps li { padding: 0; border-left: 0; }
   .popup-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
