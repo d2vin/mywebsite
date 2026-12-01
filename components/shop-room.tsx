@@ -3,14 +3,16 @@ import Link from 'next/link';
 import { ArrowLeft, Printer, X } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import ThemeToggle from './theme-toggle';
-import PaperIssue from './paper-issue';
+import { PAPER_FINEPRINT, PaperIssue } from './paper-issue';
+import PaperOrderForm, { type PaperOrder } from './paper-order';
 import type { Shop, ShopTarget } from '../lib/shop/shopRenderer';
 
 // The bookshop as a room to walk round. This file is the page around the 3D
 // view: it starts the room once the browser is ready, hands it the pointer,
-// the keys and the touch pad, names whatever is pointed at, and lays the
-// printed paper over the room when the printer is tapped. The room itself is
-// built in lib/shop/shopRenderer.ts, which loads only in the browser.
+// the keys and the touch pad, and names whatever is pointed at. Printing goes
+// order slip first: pick a topic and a language, press Done, watch the printer
+// feed it out, then read it over the room. The room itself is built in
+// lib/shop/shopRenderer.ts, which loads only in the browser.
 
 /** What the caption says about each thing. The words are from the David Prize application. */
 const PLACES: { id: ShopTarget; name: string; text: string }[] = [
@@ -40,8 +42,9 @@ const ShopRoom = () => {
   const padRef = useRef({ id: -1, forward: 0, strafe: 0 });
   const knobRef = useRef<HTMLSpanElement>(null);
   const printButtonRef = useRef<HTMLButtonElement>(null);
-  const sheetRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const paperTimerRef = useRef(0);
 
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -51,10 +54,14 @@ const ShopRoom = () => {
   // The thing last walked up to stays named until the visitor moves on.
   const [viewing, setViewing] = useState<ShopTarget | null>(null);
   const [dragging, setDragging] = useState(false);
+  // The order slip, the last thing ordered, and the paper that came out of the printer.
+  const [ordering, setOrdering] = useState(false);
+  const [order, setOrder] = useState<PaperOrder>({ topic: 'housing', language: 'en' });
   const [printing, setPrinting] = useState(false);
-  const [paperOpen, setPaperOpen] = useState(false);
-  const paperOpenRef = useRef(false);
-  paperOpenRef.current = paperOpen;
+  const [printed, setPrinted] = useState<PaperOrder | null>(null);
+  const dialogOpen = ordering || printed !== null;
+  const dialogOpenRef = useRef(false);
+  dialogOpenRef.current = dialogOpen;
   const darkRef = useRef(false);
   darkRef.current = resolvedTheme === 'dark';
 
@@ -166,8 +173,8 @@ const ShopRoom = () => {
     const keys = keysRef.current;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || !MOVEMENT_KEYS.has(event.code)) return;
-      // While the paper is open, or in a form field, the keys are for reading and typing.
-      if (paperOpenRef.current) return;
+      // While the slip or the paper is open, or in a form field, the keys are for reading and choosing.
+      if (dialogOpenRef.current) return;
       if ((event.target as Element | null)?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
       if (event.code.startsWith('Arrow')) event.preventDefault();
       keys.add(event.code);
@@ -229,40 +236,63 @@ const ShopRoom = () => {
     pushInput();
   };
 
-  // ── Printing: walk up to the printer, feed a sheet out, then lay the paper over the room ──
-  const printPaper = useCallback(async () => {
+  // ── Printing: the order slip, then the printer, then the paper ──
+  /** Hand over the order slip, and head for the counter while it is filled in. */
+  const openOrder = useCallback(() => {
+    window.clearTimeout(paperTimerRef.current);
+    setPrinted(null);
+    setOrdering(true);
+    shopRef.current?.visit('printer');
+    setViewing('printer');
+  }, []);
+
+  const cancelOrder = useCallback(() => {
+    setOrdering(false);
+    printButtonRef.current?.focus();
+  }, []);
+
+  /** Done: print the paper in front of the visitor, give them a moment to see it come out, then open it. */
+  const placeOrder = useCallback(async (next: PaperOrder) => {
+    setOrdering(false);
+    setOrder(next);
     const shop = shopRef.current;
     if (!shop) {
       // Without the room there is still the paper.
-      setPaperOpen(true);
+      setPrinted(next);
       return;
     }
     shop.visit('printer');
     setViewing('printer');
     setPrinting(true);
-    await shop.print();
+    await shop.print(next.topic, next.language);
     setPrinting(false);
-    setPaperOpen(true);
+    const pause = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1200;
+    paperTimerRef.current = window.setTimeout(() => setPrinted(next), pause);
   }, []);
 
+  useEffect(() => () => window.clearTimeout(paperTimerRef.current), []);
+
   const closePaper = useCallback(() => {
-    setPaperOpen(false);
+    setPrinted(null);
     printButtonRef.current?.focus();
   }, []);
 
-  // The open paper is a dialog: it takes the focus, keeps it, and gives it back on Escape.
+  // The slip and the paper are dialogs: each takes the focus, keeps it, and gives it back on Escape.
   useEffect(() => {
-    if (!paperOpen) return undefined;
+    if (!dialogOpen) return undefined;
     keysRef.current.clear();
     pushInput();
-    closeRef.current?.focus();
+    const dialog = dialogRef.current;
+    (dialog?.querySelector<HTMLElement>('input:checked') ?? closeRef.current)?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        closePaper();
+        if (ordering) cancelOrder();
+        else closePaper();
         return;
       }
-      if (event.key !== 'Tab' || !sheetRef.current) return;
-      const stops = Array.from(sheetRef.current.querySelectorAll<HTMLElement>('a[href], button, input')).filter((element) => !element.hasAttribute('disabled'));
+      if (event.key !== 'Tab' || !dialog) return;
+      // Only the chosen radio in each group can be tabbed to.
+      const stops = Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button, select, input:checked')).filter((element) => !element.hasAttribute('disabled'));
       const first = stops[0];
       const last = stops[stops.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -275,7 +305,7 @@ const ShopRoom = () => {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [paperOpen, closePaper, pushInput]);
+  }, [dialogOpen, ordering, cancelOrder, closePaper, pushInput]);
 
   // ── Pointing: a drag grabs the room and turns it; a tap walks up to a thing or across the floor ──
   const toView = (event: { clientX: number; clientY: number }, element: Element) => {
@@ -317,7 +347,7 @@ const ShopRoom = () => {
     const shop = shopRef.current;
     if (!shop || drag.moved || performance.now() - drag.startedAt > TAP_MS) return;
     const tapped = shop.tap(...toView(event, event.currentTarget));
-    if (tapped === 'printer') void printPaper();
+    if (tapped === 'printer') openOrder();
     else setViewing(tapped === 'floor' ? null : tapped);
   };
   const onPointerLeave = () => {
@@ -376,7 +406,7 @@ const ShopRoom = () => {
           {PLACES.filter((place) => place.id !== 'printer').map((place) => (
             <button key={place.id} type="button" onClick={() => visit(place.id)} aria-pressed={viewing === place.id} disabled={!ready}>{place.name}</button>
           ))}
-          <button ref={printButtonRef} type="button" className="shop-print" onClick={() => void printPaper()} disabled={printing}>
+          <button ref={printButtonRef} type="button" className="shop-print" onClick={openOrder} disabled={printing}>
             <Printer size={14} /> {printing ? 'Printing…' : 'Print a paper'}
           </button>
         </nav>
@@ -399,11 +429,21 @@ const ShopRoom = () => {
         </div>
       )}
 
-      {paperOpen && (
+      {ordering && (
+        <div className="shop-paper" onClick={(event) => { if (event.target === event.currentTarget) cancelOrder(); }}>
+          <div ref={dialogRef} className="feature-card paper shop-paper-sheet shop-order-sheet" role="dialog" aria-modal="true" aria-label="Order a paper">
+            <PaperOrderForm initial={order} onDone={(next) => void placeOrder(next)} onCancel={cancelOrder} cancelRef={closeRef} />
+          </div>
+        </div>
+      )}
+
+      {printed && (
         <div className="shop-paper" onClick={(event) => { if (event.target === event.currentTarget) closePaper(); }}>
-          <div ref={sheetRef} className="feature-card paper shop-paper-sheet" role="dialog" aria-modal="true" aria-label="Your pocket paper">
+          <div ref={dialogRef} className="feature-card paper shop-paper-sheet" role="dialog" aria-modal="true" aria-label="Your pocket paper">
             <button ref={closeRef} type="button" className="shop-paper-close" onClick={closePaper} aria-label="Put the paper down"><X size={16} /></button>
-            <PaperIssue />
+            <PaperIssue topic={printed.topic} language={printed.language} />
+            <p className="paper-fineprint">{PAPER_FINEPRINT}</p>
+            <button type="button" className="shop-order-done shop-print-again" onClick={openOrder}><Printer size={14} /> Print another</button>
           </div>
         </div>
       )}

@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { createWalker, walkByWheel, type WalkInput } from './walker';
-import { artworkCanvas, chalkboardCanvas, contactShadowCanvas, paperCanvas, plankCanvas, plasterCanvas, rugCanvas, signCanvas } from './textures';
+import { artworkCanvas, chalkboardCanvas, contactShadowCanvas, paperCanvas, plankCanvas, plasterCanvas, printedSheetCanvas, rugCanvas, signCanvas } from './textures';
+import type { Language, Topic } from '../pocket-paper';
 
 // The bookshop from the David Prize pitch, as a room to walk round. You come
 // in at the street door and look down the shop: used books along the left
@@ -412,7 +413,8 @@ export function createShop(canvas: HTMLCanvasElement) {
   stack.position.set(PRINTER_X - 0.5, top + 0.0225, COUNTER.z + 0.1);
   stack.rotation.y = 0.12;
   scene.add(stack);
-  addHit({ target: 'printer', x: PRINTER_X - 0.1, z: COUNTER.z + COUNTER.depth / 2 + REACH + 0.25, facing: 0, looking: -0.42 }, 1.05, 0.5, 0.6, PRINTER_X - 0.2, top + 0.2, COUNTER.z + 0.05);
+  // Close in and looking down, so the paper can be watched coming out.
+  addHit({ target: 'printer', x: PRINTER_X - 0.05, z: COUNTER.z + COUNTER.depth / 2 + REACH + 0.06, facing: 0, looking: -0.68 }, 1.05, 0.5, 0.6, PRINTER_X - 0.2, top + 0.2, COUNTER.z + 0.05);
 
   // The coffee: a two-group espresso machine, its cups warming on top.
   const COFFEE_X = 2.7;
@@ -550,6 +552,8 @@ export function createShop(canvas: HTMLCanvasElement) {
   let stageGlow = 0;
   // A print in progress: how far the sheet is out, and who is waiting for it.
   let printing: { progress: number; done: () => void } | null = null;
+  // The last paper printed, painted for its topic and language; until then the sheet shows the front page.
+  let printedMap: THREE.CanvasTexture | null = null;
 
   const walkUpTo = (spot: Spot) => walker.walkUpTo(spot.x, spot.z, spot.facing, spot.looking);
   const spotFor = (target: ShopTarget) => hits.map((hit) => hit.userData.spot as Spot).find((spot) => spot.target === target);
@@ -619,10 +623,17 @@ export function createShop(canvas: HTMLCanvasElement) {
       const spot = spotFor(target);
       if (spot) walkUpTo(spot);
     },
-    /** Feed a paper out of the printer. Settles when it is out. */
-    print() {
+    /** Feed a paper on this topic, in this language, out of the printer. Settles when it is out. */
+    print(topic: Topic, language: Language) {
       return new Promise<void>((resolve) => {
         printing?.done();
+        const map = new THREE.CanvasTexture(printedSheetCanvas(topic, language));
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.anisotropy = 8;
+        printedMap?.dispose();
+        printedMap = map;
+        paperMaterial.map = map;
+        paperMaterial.needsUpdate = true;
         printing = { progress: 0, done: resolve };
         placeSheet(0);
       });
@@ -679,6 +690,7 @@ export function createShop(canvas: HTMLCanvasElement) {
       disposed = true;
       printing?.done();
       printing = null;
+      printedMap?.dispose();
       books.dispose();
       resources.forEach((resource) => resource.dispose());
       resources.clear();
