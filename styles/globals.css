@@ -357,15 +357,30 @@ button, input, textarea { font: inherit; }
 .paper-inside { display: flex; flex-direction: column; border-left: 1px solid var(--line); box-shadow: inset 30px 0 34px -30px var(--news-fold); }
 /* The fine print sits at the foot of the page however long the issue above it runs. */
 .paper-inside .paper-issue { flex: 1; }
-.paper-folio { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding-bottom: 9px; border-bottom: 1px solid var(--news-rule); color: var(--news-muted); font: 400 9.5px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .14em; }
+.paper-folio { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding-bottom: 9px; border-bottom: 1px solid var(--news-rule); color: var(--news-muted); font: 400 9.5px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .14em; }
 .paper-masthead { margin: 10px 0 0; padding-bottom: 10px; border-bottom: 3px double var(--news-rule); text-align: center; font: 900 clamp(1.8rem,3.2vw,2.55rem)/1 'Playfair Display', serif; letter-spacing: -.012em; }
 .paper-kicker { margin: 30px 0 14px; }
 .paper-front h2 { margin: 0; font: 800 clamp(3.2rem,6.5vw,5.5rem)/.9 'Playfair Display', serif; letter-spacing: -.035em; }
 .paper-front h2 em { color: var(--violet); font-style: italic; font-weight: 700; }
+.paper-price { padding: 2px 7px; border: 1px solid var(--news-rule); border-radius: 4px; color: var(--news-ink); }
 .paper-deck { margin: 20px 0 0; font: italic 500 clamp(1rem,1.45vw,1.14rem)/1.42 'Newsreader', Georgia, serif; text-wrap: pretty; }
-.paper-columns { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--news-rule); columns: 2; column-gap: 26px; column-rule: 1px solid var(--news-hairline); font: 400 14.5px/1.5 'Newsreader', Georgia, serif; }
-.paper-columns p { margin: 0; break-inside: avoid; }
-.paper-columns p:first-child::first-letter { float: left; margin: 5px 7px 0 0; font: 900 3.05em/.72 'Playfair Display', serif; }
+/* A paper's dateline: where the story is filed, set upright in small capitals before the first word. */
+.paper-dateline { margin-right: 4px; color: var(--news-ink); font: 500 .74em 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+/* The shop as a paper runs a photograph: in black and white, through a fine dot screen, with a caption and a credit.
+   Pointing at it brings the colour back, as a way in. */
+.paper-photo { margin: 20px 0 0; }
+.paper-photo > a { position: relative; display: block; overflow: hidden; border: 1px solid var(--news-hairline); border-radius: 10px; }
+.paper-photo > a img { filter: grayscale(1) contrast(1.08); transition: filter .5s, transform .7s cubic-bezier(.2,.8,.2,1); }
+.paper-photo > a::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,.5) 34%, transparent 38%) 0 0 / 3px 3px; mix-blend-mode: multiply; opacity: .32; pointer-events: none; transition: opacity .5s; }
+.paper-photo > a:hover img, .paper-photo > a:focus-visible img { filter: none; transform: scale(1.02); }
+.paper-photo > a:hover::after, .paper-photo > a:focus-visible::after { opacity: 0; }
+.paper-photo figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-top: 8px; color: var(--news-muted); font: italic 400 13.5px/1.4 'Newsreader', Georgia, serif; }
+.paper-photo figcaption a { color: var(--news-ink); text-decoration: underline; text-decoration-color: var(--news-hairline); text-underline-offset: 3px; transition: color .25s, text-decoration-color .25s; }
+.paper-photo figcaption a:hover { color: var(--cyan); text-decoration-color: currentColor; }
+.paper-credit { font: 400 9px 'DM Mono', monospace; font-style: normal; text-transform: uppercase; letter-spacing: .1em; }
+.nowrap { white-space: nowrap; }
+/* Tailwind's base styles make every icon a block; this one sits in the line of text. */
+.paper-photo figcaption svg { display: inline-block; vertical-align: -1px; }
 /* Where a paper comes from, in three steps. The arrows sit on the dividers between them. */
 .paper-made { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); margin: 20px 0 0; padding: 0; list-style: none; border: 1px solid var(--news-hairline); border-radius: 12px; }
 .paper-made li { position: relative; padding: 11px 14px 12px; }
@@ -653,8 +668,6 @@ button, input, textarea { font: inherit; }
   .paper-page { padding: 20px 20px 24px; }
   .paper-kicker { margin-top: 24px; }
   .paper-front h2 { font-size: clamp(3rem,16vw,4.6rem); }
-  .paper-columns { columns: 1; }
-  .paper-columns p + p { margin-top: 10px; }
   .paper-made { grid-template-columns: 1fr; }
   .paper-made li + li { border-left: 0; border-top: 1px solid var(--news-hairline); }
   .paper-made li + li::before { content: '\2193'; left: 50%; top: 0; }
