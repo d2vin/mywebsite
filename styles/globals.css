@@ -14,7 +14,7 @@
   --violet: #9b8cff;
   --cyan: #7ee7dc;
   --pink: #ff7ab8;
-  --amber: #f0ce73;
+  --letterhead: #00ff92;
   --radius: 1.4rem;
   --shell-width: min(1180px, calc(100% - 40px));
   --nav-top: 22px;
@@ -32,7 +32,7 @@
   --violet: #6555d9;
   --cyan: #087e78;
   --pink: #cf2a7b;
-  --amber: #8a5a00;
+  --letterhead: #00774a;
 }
 
 .aero {
@@ -46,7 +46,7 @@
   --violet: #087ed0;
   --cyan: #009f75;
   --pink: #c4267a;
-  --amber: #835600;
+  --letterhead: #00704a;
 }
 
 * { box-sizing: border-box; }
@@ -281,7 +281,7 @@ button, input, textarea { font: inherit; }
 .retitle-official { position: relative; padding-right: 44px; border-right: 1px solid var(--line); }
 .retitle-official p { color: var(--muted); font: 400 clamp(.95rem,1.45vw,1.15rem)/1.65 'DM Mono', monospace; }
 .retitle-plain { padding-left: 48px; }
-.retitle-plain, .any-wordmark, .paper-inside { background: linear-gradient(115deg, rgba(155,140,255,.13), rgba(126,231,220,.04) 70%); }
+.retitle-plain, .any-logo, .paper-inside { background: linear-gradient(115deg, rgba(155,140,255,.13), rgba(126,231,220,.04) 70%); }
 .retitle-plain .retitle-meta span:first-child { color: var(--cyan); }
 .retitle-plain p { font-size: clamp(1.7rem,3.2vw,2.75rem); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
 /* Sits on the divider between the two titles: the right edge here, the bottom edge once they stack on a phone. */
@@ -294,10 +294,10 @@ button, input, textarea { font: inherit; }
 .openvote-actions { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 22px 28px; }
 .openvote-actions .button { justify-content: space-between; }
 .light .openvote-card, .light .feature-card { background: rgba(17,19,26,.025); }
-.light .retitle-plain, .light .any-wordmark, .light .paper-inside { background: linear-gradient(115deg, rgba(101,85,217,.1), rgba(8,126,120,.04) 70%); }
+.light .retitle-plain, .light .any-logo, .light .paper-inside { background: linear-gradient(115deg, rgba(101,85,217,.1), rgba(8,126,120,.04) 70%); }
 .light .retitle-arrow { color: #fff; box-shadow: 0 6px 20px rgba(8,126,120,.25); }
 .aero .openvote-card, .aero .feature-card { border-color: rgba(255,255,255,.78); background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(211,244,255,.46)); box-shadow: inset 0 1px 0 #fff, 0 24px 70px rgba(0,103,163,.14); }
-.aero .retitle-plain, .aero .any-wordmark, .aero .paper-inside { background: linear-gradient(115deg, rgba(255,255,255,.7), rgba(54,203,102,.14) 80%); }
+.aero .retitle-plain, .aero .any-logo, .aero .paper-inside { background: linear-gradient(115deg, rgba(255,255,255,.7), rgba(54,203,102,.14) 80%); }
 .aero .retitle-arrow { color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 18px rgba(0,116,61,.25); }
 .feature-heading h2 em { white-space: nowrap; }
 .feature-section--pink .feature-kicker, .feature-section--pink .feature-heading h2 em { color: var(--pink); }
@@ -312,14 +312,33 @@ button, input, textarea { font: inherit; }
 .light .popup-note { background: linear-gradient(160deg, rgba(207,42,123,.1), rgba(207,42,123,.02)); }
 .aero .popup-photo, .aero .popup-note { border-color: rgba(255,255,255,.78); }
 .aero .popup-note { background: linear-gradient(160deg, rgba(255,255,255,.76), rgba(255,170,210,.3)); box-shadow: inset 0 1px 0 #fff; }
-/* Letterhead: one feature's path through the stack, each step linking to the note about it. */
-.feature-section--amber .feature-kicker, .feature-section--amber .feature-heading h2 em, .stack-step-top span:last-child { color: var(--amber); }
+/* Letterhead: one feature's path through the stack, each step linking to the note about it. Its accent is Letterhead's own green. */
+.feature-section--letterhead .feature-kicker, .feature-section--letterhead .feature-heading h2 em, .stack-step-top span:last-child { color: var(--letterhead); }
+/* Letterhead's logo, as a pill-shaped badge that links to the company: the mark, then who and where. */
+.brand-badge { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; padding: 5px 16px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.03); transition: border-color .3s, background .3s, transform .3s; }
+.brand-badge-logo { display: flex; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 6px 18px rgba(0,0,0,.3); transition: box-shadow .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+.brand-badge-text { display: grid; gap: 4px; }
+.brand-badge-name { color: var(--letterhead); font: 400 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .13em; }
+.brand-badge-url { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font: 400 11px 'DM Mono', monospace; transition: color .3s; }
+.brand-badge-url svg { transition: transform .3s; }
+/* On hover the badge takes on Letterhead's own green. */
+.brand-badge:hover { border-color: rgba(0,255,146,.42); background: rgba(0,255,146,.06); transform: translateY(-2px); }
+.brand-badge:hover .brand-badge-logo { box-shadow: 0 0 0 1px rgba(0,255,146,.55), 0 0 24px rgba(0,255,146,.32); transform: rotate(-10deg) scale(1.05); }
+.brand-badge:hover .brand-badge-url { color: var(--text); }
+.brand-badge:hover .brand-badge-url svg { transform: translate(2px, -2px); }
+.brand-badge:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.light .brand-badge { background: rgba(17,19,26,.025); }
+.light .brand-badge-logo { box-shadow: 0 0 0 1px rgba(17,19,26,.08), 0 6px 16px rgba(17,19,26,.14); }
+.light .brand-badge:hover { border-color: rgba(0,150,86,.45); background: rgba(0,190,110,.07); }
+.aero .brand-badge { border-color: rgba(255,255,255,.75); background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(218,246,255,.6)); box-shadow: inset 0 1px 0 #fff; }
+.aero .brand-badge-logo { box-shadow: 0 0 0 1px rgba(255,255,255,.9), 0 6px 16px rgba(0,91,150,.2); }
+.aero .brand-badge:hover { border-color: rgba(0,150,86,.5); background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(206,248,228,.72)); }
 .stack-head { padding: 22px 28px; border-bottom: 1px solid var(--line); }
 .stack-flow { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); margin: 0; padding: 0; list-style: none; }
 .stack-flow li { position: relative; }
 .stack-flow li + li { border-left: 1px solid var(--line); }
 .stack-step { height: 100%; display: flex; flex-direction: column; padding: 24px 26px 26px; transition: background .35s; }
-.stack-step:hover { background: linear-gradient(180deg, rgba(240,206,115,.09), transparent 80%); }
+.stack-step:hover { background: linear-gradient(180deg, rgba(0,255,146,.08), transparent 80%); }
 .stack-step:focus-visible { outline: 2px solid var(--violet); outline-offset: -4px; border-radius: 12px; }
 .stack-step-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font: 400 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
 .stack-step-top span:last-child { text-align: right; }
@@ -330,11 +349,19 @@ button, input, textarea { font: inherit; }
 .stack-arrow { position: absolute; right: 0; top: 50%; z-index: 1; translate: 50% -50%; width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line-bright); border-radius: 50%; color: var(--muted); background: var(--surface); pointer-events: none; }
 .feature-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 28px; border-top: 1px solid var(--line); }
 .feature-foot p { margin: 0; color: var(--muted); font-size: 14px; }
-.light .stack-step:hover { background: linear-gradient(180deg, rgba(138,90,0,.07), transparent 80%); }
+.light .stack-step:hover { background: linear-gradient(180deg, rgba(0,150,90,.07), transparent 80%); }
 .aero .stack-step:hover { background: linear-gradient(180deg, rgba(255,255,255,.6), transparent 80%); }
-/* ANY: the name set large beside the facts. */
+/* ANY: the brand's logo beside the facts, white in the dark theme and black in the light ones. On hover the mark tips forward and the address lights up. */
 .any-card { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); }
-.any-wordmark { display: grid; place-items: center; min-height: 300px; padding: 24px; border-right: 1px solid var(--line); font-size: clamp(6rem,17vw,13.5rem); font-weight: 600; line-height: .8; letter-spacing: -.07em; user-select: none; }
+.any-logo { position: relative; display: grid; place-items: center; min-height: 340px; padding: 44px 24px 56px; border-right: 1px solid var(--line); color: var(--muted); }
+.any-logo-mark { display: block; width: clamp(132px, 13vw, 176px); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.any-logo-url { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font: 400 11px 'DM Mono', monospace; letter-spacing: .04em; transition: color .3s; }
+.any-logo-url svg { transition: transform .3s; }
+.any-logo:hover .any-logo-mark { transform: rotate(-4deg) scale(1.05); }
+.any-logo:hover .any-logo-url { color: var(--text); }
+.any-logo:hover .any-logo-url svg { transform: translate(2px, -2px); }
+.light .any-logo-mark img, .aero .any-logo-mark img { filter: brightness(0); }
+.any-logo:focus-visible { outline: 2px solid var(--violet); outline-offset: -6px; border-radius: 18px; }
 .any-side { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; }
 .any-facts { margin: 0; }
 .any-facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
@@ -661,7 +688,8 @@ button, input, textarea { font: inherit; }
   .feature-foot { flex-direction: column; align-items: stretch; gap: 14px; padding: 20px; }
   .feature-foot .button { justify-content: space-between; min-height: 46px; }
   .any-card { grid-template-columns: 1fr; }
-  .any-wordmark { min-height: 190px; border-right: 0; border-bottom: 1px solid var(--line); font-size: clamp(5.5rem,34vw,9rem); }
+  .any-logo { min-height: 250px; padding: 32px 20px 48px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .any-logo-mark { width: 118px; }
   .any-side { padding: 20px; }
   .any-side .button { min-height: 46px; }
   .paper-section { padding-top: 28px; }

@@ -1,5 +1,7 @@
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { ANY_URL } from '../lib/links';
+import anyLogo from '../public/work/any/logo-white.png';
 
 const facts = [
   { label: 'Role', value: 'Founder and software engineer' },
@@ -20,8 +22,13 @@ const AnyFeature = () => (
     </div>
 
     <div className="feature-card any-card">
-      {/* The name set large in the site's own type. It is not the brand's logo. */}
-      <div className="any-wordmark" aria-hidden="true">ANY</div>
+      {/* ANY's logo, linking to the store: white in the dark theme, black in the light ones. */}
+      <a href={ANY_URL} target="_blank" rel="noreferrer" className="any-logo">
+        <span className="any-logo-mark">
+          <Image src={anyLogo} alt="ANY" layout="responsive" sizes="(max-width: 760px) 120px, 180px" />
+        </span>
+        <span className="any-logo-url">any.clothing <ArrowUpRight size={12} /></span>
+      </a>
       <div className="any-side">
         <dl className="any-facts">
           {facts.map(({ label, value }) => (

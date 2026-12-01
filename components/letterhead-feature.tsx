@@ -1,6 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { LETTERHEAD_URL } from '../lib/links';
+import letterheadLogo from '../public/work/letterhead/logo.png';
 
 // One feature's path through the product, front to back. Each step links to the note written about it.
 const steps = [
@@ -11,10 +13,17 @@ const steps = [
 ];
 
 const LetterheadFeature = () => (
-  <section className="feature-section feature-section--amber" id="letterhead" aria-labelledby="letterhead-heading">
+  <section className="feature-section feature-section--letterhead" id="letterhead" aria-labelledby="letterhead-heading">
     <div className="feature-heading">
       <div>
-        <p className="feature-kicker">Day job at Letterhead</p>
+        {/* Letterhead's logo, as a badge that links to the company. */}
+        <a href={LETTERHEAD_URL} target="_blank" rel="noreferrer" className="brand-badge">
+          <span className="brand-badge-logo"><Image src={letterheadLogo} alt="" width={40} height={40} /></span>
+          <span className="brand-badge-text">
+            <span className="brand-badge-name">Day job at Letterhead</span>
+            <span className="brand-badge-url">tryletterhead.com <ArrowUpRight size={11} /></span>
+          </span>
+        </a>
         <h2 id="letterhead-heading">Getting the<br />word <em>out.</em></h2>
       </div>
       <p className="feature-intro">
