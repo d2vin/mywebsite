@@ -12,9 +12,9 @@ const GithubActivity = ({ activity }: { activity: GithubActivityData | null }) =
       <div className="github-heading">
         <div>
           <p className="github-kicker"><span className="live-dot" /> Live from GitHub</p>
-          <h2 id="github-heading">The work,<br /><em>in motion.</em></h2>
+          <h2 id="github-heading">What I&apos;ve<br />been <em>coding.</em></h2>
         </div>
-        <p className="github-intro">A live record of what I&apos;ve been shipping, exploring, and refining in public.</p>
+        <p className="github-intro">My public activity on GitHub, updated every hour.</p>
         <a className="github-profile-link" href={activity.profileUrl} target="_blank" rel="noreferrer">
           <Github size={17} /> @{activity.username} <ArrowUpRight size={15} />
         </a>
@@ -23,7 +23,7 @@ const GithubActivity = ({ activity }: { activity: GithubActivityData | null }) =
       <div className="github-dashboard">
         <div className="github-calendar-card">
           <div className="calendar-meta">
-            <span>Contribution signal</span>
+            <span>Contributions</span>
             <span>Last {visibleDays.length} days</span>
           </div>
           <div className="contribution-grid" role="img" aria-label={`${activity.totalContributions} GitHub contributions in the last year`}>
@@ -45,7 +45,7 @@ const GithubActivity = ({ activity }: { activity: GithubActivityData | null }) =
         </dl>
 
         <div className="github-languages">
-          <div className="calendar-meta"><span>Languages in rotation</span><span>Public repos</span></div>
+          <div className="calendar-meta"><span>Languages</span><span>Public repos</span></div>
           <div className="language-bar" aria-hidden="true">
             {activity.languages.map((language) => <i key={language.name} style={{ flex: language.percent }} />)}
           </div>

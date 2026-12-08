@@ -12,7 +12,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => (
       <main>{children}</main>
       <footer className="site-footer">
         <span>Devin Minnihan · New York</span>
-        <span>Designing in code, 2026</span>
+        <span>© 2026</span>
       </footer>
     </div>
   </>

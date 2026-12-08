@@ -15,7 +15,7 @@ export default function Post({ postData }: any) {
         <Link href="/posts"><a className="back-link"><ArrowLeft size={14} /> All notes</a></Link>
         <h1 className="page-title">{postData.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: postData.contentHtml }} />
-        <p>Visit the project <a href={postData.link} target="_blank" rel="noreferrer" style={{ color: 'var(--cyan)' }}>here ↗</a>.</p>
+        <p><a href={postData.link} target="_blank" rel="noreferrer" style={{ color: 'var(--cyan)' }}>Visit {postData.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a></p>
       </article>
     </Layout>
   );

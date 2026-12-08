@@ -1,15 +1,15 @@
 ---
-title: 'Turning Public-Market Research into Programmatic Datasets'
+title: 'Building Datasets of Public Companies at C2 Ventures'
 date: '2022-05-27'
 link: 'https://www.c2ventures.co/'
 inspo: 'false'
 ref: 'https://www.c2ventures.co/'
 ---
 
-At C2 Ventures, part of my internship involved programmatically creating datasets that reflected publicly traded companies. The work connected my technical background with investment research and showed me that a useful dataset is designed, not simply collected.
+Part of my internship at C2 Ventures was writing code to build datasets of publicly traded companies.
 
-Before writing code, I had to clarify what each field represented and how it would support comparison. Company information assembled from public sources can use inconsistent names, formats, and categories. Normalizing those values made the final output easier to filter and analyze, while retaining sources and definitions made it easier to trust.
+The first step wasn't code. I had to decide what each field meant and how people would use it to compare companies. Public sources name and format the same things differently, so I normalized the values to make the data easy to filter. I also kept the source and definition of every field, so people could check where a number came from.
 
-Automation helped reduce repetitive collection work, but it did not eliminate judgment. I still needed to check unexpected values, identify gaps, and distinguish a real outlier from an error in the process. The best workflow combined repeatable scripts with targeted review rather than treating either one as sufficient on its own.
+The scripts handled the repetitive collecting, but I still checked the output by hand. Some odd values were real outliers and some were bugs in my process, and the only way to tell them apart was to look.
 
-This experience changed how I approach data projects. I start with the decision the dataset needs to support, define a clear schema, and build validation into the workflow. Clean structure is what turns a collection of facts into something a team can actually use.
+I start data projects differently now. First I ask what question the data needs to answer, then I write down the schema, and I add checks as I build.

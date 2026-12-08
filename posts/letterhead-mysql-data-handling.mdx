@@ -6,10 +6,10 @@ inspo: 'false'
 ref: 'https://letterhead.ai'
 ---
 
-Building API endpoints at Letterhead gave me hands-on experience with the decisions between a request and a MySQL database. Even when a feature looks simple in the interface, its data flow may need to validate input, preserve relationships, return useful errors, and remain efficient as the amount of data grows.
+Building API endpoints at Letterhead taught me how much happens between a request and the MySQL database. A feature can look simple on screen and still need to validate input, keep related records intact, return useful errors, and stay fast as the data grows.
 
-Laravel made the common path expressive, but it did not remove the need to understand the queries underneath it. I learned to pay attention to which records a screen actually needed, when related data was being loaded, and how repeated database access could turn into unnecessary work. Returning a focused response often made both the endpoint and its consuming Vue components easier to understand.
+Laravel makes the common cases easy to write, but I still need to know what queries it runs. I check which records a screen actually needs, when related data gets loaded, and where the same query runs over and over. Returning only what a screen needs usually makes both the endpoint and the Vue components that use it easier to follow.
 
-I also became more conscious of where rules belong. Client-side checks can make an interface feel immediate, but server-side validation remains the authoritative boundary. Database constraints and deliberate update flows provide another layer of protection for the data itself.
+I've also gotten more careful about where each rule lives. Checks in the browser make the interface feel fast, but the server's validation is the one that counts. Database constraints and deliberate update logic protect the data once more.
 
-This work connected product behavior to data modeling in a concrete way. Good data handling is not only about speed; it is about making invalid states difficult to create and making the intended path easy for future engineers to follow.
+The goal is to make bad data hard to save, and to make the right way obvious to the next engineer who works on it.

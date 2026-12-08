@@ -1,15 +1,15 @@
 ---
-title: 'What Queues, Jobs, and Batches Taught Me About Reliable Software'
+title: 'Moving Slow Work into Queues at Letterhead'
 date: '2024-06-21'
 link: 'https://letterhead.ai'
 inspo: 'false'
 ref: 'https://letterhead.ai'
 ---
 
-At Letterhead, I gained experience moving expensive work out of the request-response cycle with Laravel queues, jobs, and batches. Newsletter software can involve operations that touch many records, and making a user wait for all of that work to finish in a browser request creates a fragile experience.
+At Letterhead I've moved slow work out of web requests using Laravel's queues, jobs and batches. Newsletter software runs operations that touch a lot of records, and making someone wait in the browser for all of that to finish is slow and easy to break.
 
-A queued job changes the shape of the problem. The application can acknowledge an action promptly, then perform the heavier work in the background. Batches help organize larger operations into smaller units that can be tracked as a group. This approach improves responsiveness, but it also introduces important questions: Can a job safely run twice? What happens after a partial failure? How does the product communicate progress?
+With a queued job, the app can confirm the action right away and do the heavy work in the background. Batches split a big operation into smaller jobs that are tracked as a group. That makes the app faster to respond, but it raises new questions. What if a job runs twice? What if half a batch fails? How does the user see progress?
 
-Those questions taught me to design background work for retryability and visibility. Inputs should be explicit, failures should leave enough context to investigate, and repeated execution should not corrupt data or create surprising outcomes. Breaking work into smaller jobs also makes failures easier to isolate than one large, opaque process.
+Those questions changed how I write background jobs. I make the inputs explicit, log enough when something fails to work out why, and make sure a job can run again without corrupting data. Small jobs also make a failure easier to find than one big process you can't see into.
 
-The experience gave me a more practical definition of reliability. It is not the assumption that every operation will succeed on its first attempt. It is designing the system so that delays and failures are expected, observable, and recoverable.
+I no longer expect every job to work the first time. I build expecting delays and failures, and make sure we can see them and recover from them.

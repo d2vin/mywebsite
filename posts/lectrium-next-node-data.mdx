@@ -6,10 +6,10 @@ inspo: 'false'
 ref: 'https://lectrium.com'
 ---
 
-My internship at Lectrium introduced me to a JavaScript and TypeScript stack that extended beyond individual React components. Working around Next.js, Node.js, Express, and MongoDB helped me understand how an interface is connected to the services and data behind it.
+At Lectrium I worked in a JavaScript and TypeScript stack that went past React components: Next.js on the front end, Node.js and Express on the back end, and MongoDB for data. It was the first time I saw how a screen connects to the services and data behind it.
 
-On the frontend, Next.js provided the structure around React pages and components. On the backend, Express organized how requests entered the application, while MongoDB represented data in a form that mapped naturally to JavaScript objects. Seeing these layers together made abstract full-stack concepts much more concrete.
+Next.js gave structure to the React pages and components. Express handled how requests came into the app, and MongoDB stored data in a shape close to plain JavaScript objects. Seeing all the layers together made full-stack ideas I'd only read about make sense.
 
-I learned to follow data through the entire request: where it originated, how it was transformed, what the UI expected, and how an error should appear to the user. TypeScript helped surface mismatched assumptions during development, while runtime checks remained important at the API boundary.
+I learned to follow a piece of data through a whole request: where it came from, how it changed along the way, what the UI expected, and what the user should see if something failed. TypeScript caught mismatches while I worked, but I still checked data at runtime where it crossed the API.
 
-That experience gave me a foundation for later full-stack work. Technologies change, but the central questions remain useful: Which layer owns this responsibility? What assumptions cross the boundary? And how can the system make failures understandable rather than surprising?
+I still ask the same questions on full-stack work. Which layer owns this? What does each layer assume about the data it gets from the next? And when something fails, will the user understand what happened?
