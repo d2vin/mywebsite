@@ -18,10 +18,10 @@ export async function getStaticProps() {
 export default function Posts({ allPostsData }: any) {
   return (
     <Layout>
-      <Head><title>Notes — Devin Minnihan</title><meta name="description" content="Notes on software, design, and the work behind the work." /></Head>
+      <Head><title>Notes — Devin Minnihan</title><meta name="description" content="Notes on what I learned at Letterhead, Lectrium, C2 Ventures, Tribeca Early Stage Partners and Parsons Magazine." /></Head>
       <section className="page-section">
-        <span className="page-eyebrow">Field notes</span>
-        <h1 className="page-title">Stories from behind<br />the screen.</h1>
+        <span className="page-eyebrow">Notes</span>
+        <h1 className="page-title">What I learned<br />on the job.</h1>
         <div className="post-list">
           {allPostsData.map(({ id, date, title }: any) => (
             <Link key={id} href={`/posts/${id}`}>

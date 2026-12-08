@@ -15,7 +15,7 @@ const OpenVoteFeature = () => (
         <h2 id="openvote-heading">Congress,<br />made <em>clear.</em></h2>
       </div>
       <p className="feature-intro">
-        OpenVote is a free app and website that gives roll-call votes in Congress plain-English titles, each linked to the official record. I&apos;ve been building it on my own since 2022 to make the public record simple.
+        OpenVote is a free app and website that gives roll-call votes in Congress plain-English titles, each linked to the official record. I&apos;ve been building it on my own since 2022.
       </p>
     </div>
 

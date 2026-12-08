@@ -1,15 +1,15 @@
 ---
-title: 'Building Reusable Publisher Interfaces with Vue and Tailwind'
+title: 'Reusable Vue and Tailwind Components at Letterhead'
 date: '2023-05-18'
 link: 'https://letterhead.ai'
 inspo: 'false'
 ref: 'https://letterhead.ai'
 ---
 
-Joining Letterhead gave me the opportunity to use Vue and Tailwind on a product serving large-scale newsletter publishers. Working on a live publishing platform changed how I thought about a frontend component. A component was not finished simply because it matched a design; it also needed to behave predictably with real content, fit into the rest of the application, and remain understandable to the next engineer who touched it.
+At Letterhead I build interfaces with Vue and Tailwind for a product that large newsletter publishers use. Working on a live product changed what "done" meant for a component. Matching the design wasn't enough. It also had to behave predictably with real content, fit with the rest of the app, and make sense to the next engineer who opened the file.
 
-I learned to break interfaces into focused, reusable pieces with clear responsibilities. Vue made it natural to keep a component's presentation close to its behavior, while props and events helped define how it communicated with the surrounding application. Tailwind gave me a shared visual vocabulary for spacing, typography, states, and responsive behavior without introducing one-off CSS for every screen.
+I learned to split screens into small, reusable components with one job each. Vue keeps a component's markup and behavior close together, and props and events define how it talks to the rest of the app. Tailwind gave us shared values for spacing, type, states and breakpoints, so we weren't writing one-off CSS for every screen.
 
-Publisher tools also have to accommodate content that is rarely as tidy as a mockup. Headlines can be long, images can have unusual proportions, and actions need to remain clear at different screen sizes. Accounting for those cases taught me to treat responsive design and content variability as core requirements rather than final polish.
+Publisher content is messier than a mockup. Headlines run long, images come in odd proportions, and buttons still have to be clear on a phone. I learned to plan for that from the start instead of fixing it at the end.
 
-The larger lesson was that reusable UI is less about avoiding repeated markup and more about capturing a stable product decision. A well-designed component makes the intended behavior obvious, reduces room for visual drift, and lets the team improve an experience in one place.
+A reusable component records a decision about how part of the product should look and work. When the team changes it, it changes everywhere, and screens stop drifting apart.

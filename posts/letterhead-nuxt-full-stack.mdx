@@ -6,10 +6,10 @@ inspo: 'false'
 ref: 'https://letterhead.ai'
 ---
 
-My work at Letterhead expanded from frontend implementation into the connection between the Nuxt application and its Laravel backend. Building API endpoints made me think about a feature as a complete path: a user takes an action, the client validates and submits it, the server applies business rules, and the interface communicates the result.
+My work at Letterhead grew from the frontend into the connection between our Nuxt app and its Laravel backend. Building API endpoints made me think about a feature as one path: the user does something, the client checks it and sends it, the server applies the business rules, and the interface shows what happened.
 
-That path taught me that API design is part of the user experience. Consistent request shapes and useful error responses make frontend states easier to reason about. On the client, loading, success, empty, and failure states all deserve deliberate treatment. On the server, validation protects both the database and the assumptions the interface depends on.
+The API's design shapes what the user sees. When requests have a consistent shape and errors say what went wrong, the frontend is much easier to get right. On the client, I handle loading, success, empty and error states on purpose. On the server, validation protects the database and everything the interface assumes about it.
 
-Working across TypeScript and PHP also sharpened my understanding of boundaries. Types are valuable inside the Nuxt application, but an HTTP response is still external data that needs to be handled carefully. Laravel's structure helped keep validation and backend behavior explicit, while Nuxt provided the organization needed to turn that data into a responsive interface.
+Switching between TypeScript and PHP made me careful about the boundary between them. Types help inside the Nuxt app, but a response from the server is still outside data and needs to be checked. Laravel keeps validation and backend logic explicit, and Nuxt gives the frontend the structure to turn that data into a responsive interface.
 
-Following features across the stack made debugging more systematic. Instead of treating a visual symptom as an isolated frontend issue, I learned to trace the request, inspect the response, and locate where reality first diverged from the expected flow.
+Knowing the whole path also made debugging more methodical. When something looks wrong on screen, I don't assume it's a frontend bug. I trace the request, read the response, and find the first place where what happened stopped matching what should have.

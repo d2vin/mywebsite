@@ -27,8 +27,8 @@ const ContactMe = () => {
     <section className="contact-grid">
       <div className="contact-copy">
         <span className="page-eyebrow">Contact</span>
-        <h1>Let&apos;s make<br />something <em>good.</em></h1>
-        <p>Have a thoughtful product, a strange idea, or a hard problem? Tell me what you&apos;re working on and where I can help.</p>
+        <h1>Get in<br /><em>touch.</em></h1>
+        <p>Working on something I could help with? Tell me about it here, or find me on GitHub and LinkedIn.</p>
         <div className="social-links">
           <a href="https://github.com/d2vin" target="_blank" rel="noreferrer">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/devin-m-6225a6176/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
@@ -40,8 +40,8 @@ const ContactMe = () => {
         ) : (
           <>
             <div className="field"><label htmlFor="fullName">Your name</label><input id="fullName" required maxLength={128} value={inputs.fullName} onChange={handleChange} placeholder="Jane Smith" /></div>
-            <div className="field"><label htmlFor="email">Email address</label><input id="email" type="email" required maxLength={128} value={inputs.email} onChange={handleChange} placeholder="jane@studio.com" /></div>
-            <div className="field"><label htmlFor="message">What are we making?</label><textarea id="message" required maxLength={1048576} value={inputs.message} onChange={handleChange} placeholder="A little context goes a long way..." /></div>
+            <div className="field"><label htmlFor="email">Email address</label><input id="email" type="email" required maxLength={128} value={inputs.email} onChange={handleChange} placeholder="jane@example.com" /></div>
+            <div className="field"><label htmlFor="message">Message</label><textarea id="message" required maxLength={1048576} value={inputs.message} onChange={handleChange} placeholder="What are you working on?" /></div>
             {status.error && <p className="form-message" role="alert">{status.error}</p>}
             <button className="submit-button" type="submit" disabled={status.submitting}>{status.submitting ? 'Sending…' : <>Send message <ArrowUpRight size={15} /></>}</button>
           </>
